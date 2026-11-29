@@ -1,5 +1,24 @@
 // Dit gebeurt in de head, vóór de browser de gedeelde stylesheet toepast.
 document.documentElement.classList.add('js');
+const issueProgressKey = 'se2-issues-progress';
+
+function confirmIssueProgressReset() {
+  return window.confirm('Wil je alle vinkjes in deze browser wissen?');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const reset = document.getElementById('progress-reset');
+  reset?.addEventListener('click', () => {
+    if (!confirmIssueProgressReset()) return;
+    const status = document.getElementById('progress-reset-status');
+    try {
+      localStorage.removeItem(issueProgressKey);
+      status.textContent = 'Voortgang gewist.';
+    } catch {
+      status.textContent = 'Voortgang kon niet worden gewist.';
+    }
+  });
+});
 (() => {
   const key = 'se2-thema';
   const root = document.documentElement;
@@ -181,6 +200,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function setExternalLinkTargets(scope) {
+    for (const link of scope.querySelectorAll('a[href]')) {
+      if (!['http:', 'https:'].includes(link.protocol) || link.origin === location.origin) continue;
+      link.target = '_blank';
+      link.relList.add('noopener', 'noreferrer');
+    }
+  }
+
   function mount(main) {
     for (const button of main.querySelectorAll('[data-copy-mail]')) {
       const frame = document.getElementById(button.dataset.copyMail);
@@ -202,11 +229,11 @@ document.addEventListener('DOMContentLoaded', () => {
       frame.addEventListener('load', fit);
       fit();
     }
-    for (const button of main.querySelectorAll('.ticket-copy > [data-copy]')) {
+    for (const button of main.querySelectorAll('.ticket-copy [data-copy]')) {
       if (controls.has(button)) continue;
       const label = button.textContent;
       button.replaceChildren();
-      prepare(button, button.parentElement.querySelector('textarea'), label,
+      prepare(button, button.closest('.copy-target').querySelector('textarea'), label,
         button.dataset.copy === 'gemini' ? 'gemini-hulpvraag.txt' : button.dataset.copy + '.md');
     }
     for (const source of main.querySelectorAll('pre, img.inhoudsbeeld:not(.begripkaart-beeld), img.b01-balletje')) {
@@ -221,6 +248,7 @@ document.addEventListener('DOMContentLoaded', () => {
       toolbar.className = 'copy-toolbar';
       const button = document.createElement('button');
       button.type = 'button';
+      button.className = 'button-secondary';
       toolbar.append(button);
       frame.append(toolbar, source);
       const label = image ? 'Kopieer' : markdown ? 'Kopieer Markdown' : 'Kopieer code';
@@ -354,12 +382,16 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   document.addEventListener('DOMContentLoaded', () => {
+    setExternalLinkTargets(document);
     if (!document.body.matches('.se2, .issues')) return;
     const main = document.querySelector('main');
     mount(main);
     const stage = main.querySelector('#stagebody');
     if (stage) {
-      new MutationObserver(() => mount(stage)).observe(stage, {childList: true});
+      new MutationObserver(() => {
+        setExternalLinkTargets(stage);
+        mount(stage);
+      }).observe(stage, {childList: true});
     }
   });
 })();

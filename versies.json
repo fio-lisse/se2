@@ -1,5 +1,5 @@
 {
-  "current": "v5 | Leerlingstart en Kennisbank",
+  "current": "v6 | Issues en centrale planning",
   "firstStudentVersion": "v1",
   "history": [
     {
@@ -37,6 +37,12 @@
       "date": "2026-11-27",
       "commit": "dec3f24c0463b884d2f1a11ecd144ce6856517c6",
       "change": "Centrale uitlegvensters in de Kennisbank, GitHub in de navigatie en een kopieerbaar README-sjabloon bij de leerlingstart."
+    },
+    {
+      "version": "v6",
+      "date": "2026-11-29",
+      "commit": "871a0165ae2d17bc562993078d93e1ab11e1ea25",
+      "change": "Issues als vaste leerlingroute met vier hoofdissues en centrale planning. Compacte kopieerblokken, gekoppelde voorgangers, voortgang wissen bij de matrix en vroeg toegang tot mondelingvoorbereiding."
     }
   ]
 }
