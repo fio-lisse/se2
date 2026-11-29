@@ -214,34 +214,247 @@
 <template id="issue-N" data-title="Regel uitleggen" data-needs="B" data-main="M" data-destination="M" data-handoff="uitleg van de regel in M"></template>
 <template id="issue-O" data-title="Klantkeuze" data-needs="D" data-main="M" data-destination="M" data-handoff="klantkeuze in M"></template>
 <template id="issue-P" data-title="Samenwerking" data-needs="A" data-main="M" data-destination="M" data-handoff="samenwerkmoment in M"></template>
-<template id="b01-gesprek-d"><article class="row b01-comment" data-reactie="d-klantwens" data-issues="D B"><div class="symbol" data-icon="square" aria-hidden="true"></div><div class="detail"><span class="label">Marketing</span><p>Manager maakte vier hoofdissues, wees de rollen toe en linkte ze in de README. Mijn klantwens: een verhuurmedewerker ziet meteen of B01 vrij is. Zo voorkomt die dubbel beloven. Product en Kwaliteit, kunnen jullie verder?</p>
-</div></article><article class="row b01-comment" data-reactie="d-startpunt" data-issues="A D"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><span class="label">Manager</span><p>D staat in de README. v0 is ons ontwerp. Welke melding en stand geeft voorraad 0? Kwaliteit wacht daarop. Product reageert vandaag in D.</p>
+<template id="b01-gesprek-d"><article class="row b01-comment" data-reactie="d-klantwens" data-issues="D B"><div class="symbol" data-icon="square" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Marketing</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-d-klantwens" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Manager maakte de vier hoofdissues, wees de rollen toe en linkte ze in de README.</p>
+<p><strong>Marketing (D)</strong></p>
+<p><strong>Mogelijke externe klant:</strong> Een mogelijk klein verhuurbedrijf. Geen echte klant benaderd.</p>
+<p><strong>Klantprobleem en gekozen taak (invoer en gewenste uitvoer):</strong> Een medewerker mag B01 niet dubbel beloven. Invoer: B01 en Uitlenen. Gewenste uitvoer: de medewerker ziet of uitlenen lukt en of B01 nog vrij is.</p>
+<p><strong>Merkbaar voordeel:</strong> De medewerker ziet meteen of B01 vrij is. Dat voorkomt dubbele toezeggingen.</p>
+<p>Product en Kwaliteit, kunnen jullie verder?</p>
+</div><pre class="b01-comment-source" id="b01-markdown-d-klantwens" hidden><code>Manager maakte de vier hoofdissues, wees de rollen toe en linkte ze in de README.
+
+**Marketing (D)**
+
+**Mogelijke externe klant:** Een mogelijk klein verhuurbedrijf. Geen echte klant benaderd.
+
+**Klantprobleem en gekozen taak (invoer en gewenste uitvoer):** Een medewerker mag B01 niet dubbel beloven. Invoer: B01 en Uitlenen. Gewenste uitvoer: de medewerker ziet of uitlenen lukt en of B01 nog vrij is.
+
+**Merkbaar voordeel:** De medewerker ziet meteen of B01 vrij is. Dat voorkomt dubbele toezeggingen.
+
+Product en Kwaliteit, kunnen jullie verder?</code></pre></div></article><article class="row b01-comment" data-reactie="d-startpunt" data-issues="A D"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><span class="label">Manager</span><p>D staat in de README. v0 is ons ontwerp. Welke melding en stand geeft voorraad 0? Kwaliteit wacht daarop. Product reageert vandaag in D.</p>
 <figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/testen/manager-planning.svg" alt="Vier rolafspraken voor B01: bouwen, testen, klantwaarde en bewijslinks." loading="lazy"><figcaption>Schets van de rolverdeling. Product verduidelijkt de melding en Kwaliteit neemt die op in de proef. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/c27d971ae92c3ec37a58c0e22b57069ef5247c89/se2/werkboeken/afbeeldingen/manager-planning.svg">SE 2-beeldbank</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="#b01-readme">Voorbeeld van onze team-README</a></li><li><a href="#b01-versies">Versies v0, v1 en v2</a></li></ul></div></article><article class="row b01-comment" data-reactie="d-twee-ontwerpen" data-issues="B D"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><span class="label">Product</span><p>Eén voorraadgetal of een record per balletje? Voor B01 lijkt één getal genoeg. Marketing, moet de medewerker weten welk balletje weg is?</p>
 <figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/functie.svg" alt="Invoer: leen B01 uit. Regel: controleer voorraad. Uitkomst: nieuwe voorraad en melding." loading="lazy"><figcaption>De schets volgt de actie van de gebruiker via de voorraadregel naar de uitkomst. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/3c33f2e0d1fbc628041b563d7c3bbefe73c4abd3/se2/afbeeldingen/functie.svg">SE 2-beeldbank, bijgewerkt voor de huidige leerlingroute</a></span></figcaption></figure></div></article><article class="row b01-comment" data-reactie="d-grensvraag" data-issues="C B A"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><span class="label">Kwaliteit</span><p>Marketing vindt beschikbaarheid voorlopig genoeg. Product, blijft voorraad 0 ook 0? Ik wil naast de melding de stand teruglezen.</p>
-</div></article><article class="row b01-comment" data-reactie="d-ontwerp-besluit" data-issues="B C A"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><span class="label">Product</span><p>We kiezen één getal. Invoer: B01 en Uitlenen. Bij 1: Gelukt, stand 0. Bij 0: Niet beschikbaar, stand 0. Terugbrengen maakt de stand 1. Een apart record is alleen geschetst.</p>
-</div></article><article class="row b01-comment" data-reactie="d-testplan" data-issues="C B A"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><span class="label">Kwaliteit</span><p>Test Uitlenen. Start 1: Gelukt, stand 0. Start 0: Niet beschikbaar, stand 0. Herstel steeds de beginstand. Zonder scherm lees ik met GET en leen ik uit met POST. Zie de verwachte antwoorden.</p>
-<figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-testplan.svg" alt="Twee beginstanden, dezelfde handeling en de vooraf verwachte melding en voorraad." loading="lazy"><figcaption>Testplan vóór het bouwen. De werkelijke uitkomsten staan hier nog open. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/b01-testnotitie.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="#api-get">Verwachte GET-aanvragen</a></li><li><a href="#api-post">Verwachte POST-antwoorden</a></li></ul></div></article><article class="row b01-comment" data-reactie="d-afgerond" data-issues="A D"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><span class="label">Manager</span><p>Vier bijdragen staan in D. Een teamgenoot doorliep beide tests op papier. Ik controleerde de README-link en docenttoegang. Formulier #1 is eenmaal verstuurd. Leerlingnummers staan alleen daar.</p>
-</div></article><article class="row b01-comment" data-reactie="d-aanvulling-j" data-issues="J D"><div class="symbol" data-icon="square" aria-hidden="true"></div><div class="detail"><span class="label">Marketing</span><p>Na de klantproef: een juiste voorraad voorkomt dubbele toezeggingen. Misschien betaalt de eigenaar €19 per maand voor gebruik en onderhoud. Dat is niet bij een klant getoetst.</p>
-<ul class="b01-bewijs"><li><a href="#ticket-g" data-open-ticket>Onze klantproef in E</a></li></ul></div></article><article class="row b01-comment" data-reactie="d-reactie-op-klantwaarde" data-issues="J D"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><span class="label">Manager</span><p>Goed, de prijs blijft een aanname. Product, link vanuit I naar deze reactie.</p>
+</div></article><article class="row b01-comment" data-reactie="d-ontwerp-besluit" data-issues="B C A"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Product</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-d-ontwerp-besluit" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Dan kiezen we één voorraadgetal.</p>
+<p><strong>Product (B)</strong></p>
+<p><strong>Gebruiker en taak (gewone en lastige situatie):</strong> Een verhuurmedewerker leent B01 uit. Gewoon: voorraad 1. Lastig: voorraad 0.</p>
+<p><strong>Invoer per situatie (vraag of actie):</strong> Beide: B01 en de actie Uitlenen.</p>
+<p><strong>Verwerking per situatie (gegevens en beslisregel):</strong> Gewoon: lees 1 en sla 0 op. Lastig: lees 0, weiger en sla niets op. Terugbrengen maakt de stand weer 1.</p>
+<p><strong>Uitvoer per situatie (melding en stand):</strong> Gewoon: Gelukt, voorraad 0. Lastig: Niet beschikbaar, voorraad blijft 0.</p>
+<p><strong>Keuze en waarom:</strong> Een getal is genoeg voor de klantwens. Een record per balletje kan ook tonen welk balletje weg is. Dat is alleen geschetst, niet gebouwd.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-d-ontwerp-besluit" hidden><code>Dan kiezen we één voorraadgetal.
+
+**Product (B)**
+
+**Gebruiker en taak (gewone en lastige situatie):** Een verhuurmedewerker leent B01 uit. Gewoon: voorraad 1. Lastig: voorraad 0.
+
+**Invoer per situatie (vraag of actie):** Beide: B01 en de actie Uitlenen.
+
+**Verwerking per situatie (gegevens en beslisregel):** Gewoon: lees 1 en sla 0 op. Lastig: lees 0, weiger en sla niets op. Terugbrengen maakt de stand weer 1.
+
+**Uitvoer per situatie (melding en stand):** Gewoon: Gelukt, voorraad 0. Lastig: Niet beschikbaar, voorraad blijft 0.
+
+**Keuze en waarom:** Een getal is genoeg voor de klantwens. Een record per balletje kan ook tonen welk balletje weg is. Dat is alleen geschetst, niet gebouwd.</code></pre></div></article><article class="row b01-comment" data-reactie="d-testplan" data-issues="C B A"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Kwaliteit</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-d-testplan" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Ik test straks ook zonder scherm.</p>
+<p><strong>Kwaliteit (C)</strong></p>
+<p><strong>Gewone situatie (invoer en verwachte uitvoer):</strong> Voorraad 1, Uitlenen, verwacht Gelukt en stand 0.</p>
+<p><strong>Lastige situatie (invoer en verwachte uitvoer):</strong> Voorraad 0, Uitlenen, verwacht Niet beschikbaar en stand 0.</p>
+<p><strong>Beginstand, handeling en herstel per situatie:</strong> Zet vóór elke proef de juiste beginstand klaar. Breng terug voor start 1. Leen uit voor start 0 als B01 nog vrij is.</p>
+<p><strong>API (indien gebruikt, afstemmen met Product):</strong> Ja. Product geeft de verwachte antwoorden. Ik vergelijk de melding en de voorraad.</p>
+<p><strong>Methode (GET of POST) en route:</strong> GET /exec?api=voorraad leest de stand. POST /exec vraagt uitlenen aan.</p>
+<p><strong>Aanvraag en parameters per situatie:</strong> Beide situaties: GET met api=voorraad. POST met <code>{"code":"B01","actie":"uitlenen"}</code>.</p>
+<p><strong>Verwacht JSON-antwoord per situatie:</strong> GET bij start 1: <code>{"code":"B01","voorraad":1}</code>. Bij start 0: <code>{"code":"B01","voorraad":0}</code>.</p>
+<p>POST bij start 1: <code>{"gelukt":true,"voorraad":0}</code>. Bij start 0: <code>{"gelukt":false,"voorraad":0,"melding":"Niet beschikbaar"}</code>.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-d-testplan" hidden><code>Ik test straks ook zonder scherm.
+
+**Kwaliteit (C)**
+
+**Gewone situatie (invoer en verwachte uitvoer):** Voorraad 1, Uitlenen, verwacht Gelukt en stand 0.
+
+**Lastige situatie (invoer en verwachte uitvoer):** Voorraad 0, Uitlenen, verwacht Niet beschikbaar en stand 0.
+
+**Beginstand, handeling en herstel per situatie:** Zet vóór elke proef de juiste beginstand klaar. Breng terug voor start 1. Leen uit voor start 0 als B01 nog vrij is.
+
+**API (indien gebruikt, afstemmen met Product):** Ja. Product geeft de verwachte antwoorden. Ik vergelijk de melding en de voorraad.
+
+**Methode (GET of POST) en route:** GET /exec?api=voorraad leest de stand. POST /exec vraagt uitlenen aan.
+
+**Aanvraag en parameters per situatie:** Beide situaties: GET met api=voorraad. POST met `{&quot;code&quot;:&quot;B01&quot;,&quot;actie&quot;:&quot;uitlenen&quot;}`.
+
+**Verwacht JSON-antwoord per situatie:** GET bij start 1: `{&quot;code&quot;:&quot;B01&quot;,&quot;voorraad&quot;:1}`. Bij start 0: `{&quot;code&quot;:&quot;B01&quot;,&quot;voorraad&quot;:0}`.
+
+POST bij start 1: `{&quot;gelukt&quot;:true,&quot;voorraad&quot;:0}`. Bij start 0: `{&quot;gelukt&quot;:false,&quot;voorraad&quot;:0,&quot;melding&quot;:&quot;Niet beschikbaar&quot;}`.</code></pre><figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-testplan.svg" alt="Twee beginstanden, dezelfde handeling en de vooraf verwachte melding en voorraad." loading="lazy"><figcaption>Testplan vóór het bouwen. De werkelijke uitkomsten staan hier nog open. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/b01-testnotitie.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="#api-get">Verwachte GET-aanvragen</a></li><li><a href="#api-post">Verwachte POST-antwoorden</a></li></ul></div></article><article class="row b01-comment" data-reactie="d-afgerond" data-issues="A D"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Manager</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-d-afgerond" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Nu kunnen we verder. Een teamgenoot liep beide tests op papier door.</p>
+<p><strong>Manager (A)</strong></p>
+<p><strong>Team-README-links (D, E, I, M), knelpunt, volgende actie en eigenaar:</strong> <a href="#b01-readme">Team-README</a>. In v0 was de uitkomst bij voorraad 0 onduidelijk. Product zou vandaag de regel in D verduidelijken. Dat staat nu in B.</p>
+<p><strong>Check op vier reacties en docenttoegang:</strong> Ja, in het voorbeeld staan de vier bijdragen in D. De link vanuit de README en de docenttoegang zijn gecontroleerd.</p>
+<p><strong>Formulier #1 eenmaal ingeleverd:</strong> In het voorbeeld eenmaal verstuurd. Leerlingnummers staan alleen in het formulier.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-d-afgerond" hidden><code>Nu kunnen we verder. Een teamgenoot liep beide tests op papier door.
+
+**Manager (A)**
+
+**Team-README-links (D, E, I, M), knelpunt, volgende actie en eigenaar:** [Team-README](#b01-readme). In v0 was de uitkomst bij voorraad 0 onduidelijk. Product zou vandaag de regel in D verduidelijken. Dat staat nu in B.
+
+**Check op vier reacties en docenttoegang:** Ja, in het voorbeeld staan de vier bijdragen in D. De link vanuit de README en de docenttoegang zijn gecontroleerd.
+
+**Formulier #1 eenmaal ingeleverd:** In het voorbeeld eenmaal verstuurd. Leerlingnummers staan alleen in het formulier.</code></pre></div></article><article class="row b01-comment" data-reactie="d-aanvulling-j" data-issues="J D"><div class="symbol" data-icon="square" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Marketing</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-d-aanvulling-j" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Na onze klantproef in E:</p>
+<p><strong>Marketing (J)</strong></p>
+<p><strong>Concrete klantwaarde:</strong> Een juiste voorraad voorkomt dubbele toezeggingen. Zie <a href="#ticket-g">klantproef G</a>.</p>
+<p><strong>Betaalaanname (wie, waarvoor en waarom):</strong> Aanname: de eigenaar betaalt misschien €19 per maand voor gebruik en onderhoud. Minder fouten kunnen dat de moeite waard maken. Niet bij een klant getoetst.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-d-aanvulling-j" hidden><code>Na onze klantproef in E:
+
+**Marketing (J)**
+
+**Concrete klantwaarde:** Een juiste voorraad voorkomt dubbele toezeggingen. Zie [klantproef G](#ticket-g).
+
+**Betaalaanname (wie, waarvoor en waarom):** Aanname: de eigenaar betaalt misschien €19 per maand voor gebruik en onderhoud. Minder fouten kunnen dat de moeite waard maken. Niet bij een klant getoetst.</code></pre><ul class="b01-bewijs"><li><a href="#ticket-g" data-open-ticket>Onze klantproef in E</a></li></ul></div></article><article class="row b01-comment" data-reactie="d-reactie-op-klantwaarde" data-issues="J D"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><span class="label">Manager</span><p>Goed, de prijs blijft een aanname. Product, link vanuit I naar deze reactie.</p>
 </div></article></template>
 <template id="b01-gesprek-e"><article class="row b01-comment" data-reactie="e-aansluiting" data-issues="E F"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><span class="label">Manager</span><p>Product, wat stuurt het scherm naar de regel? Wie verwerkt dit? Wat krijgt het scherm bij weigering? Kwaliteit wil ook zonder scherm testen.</p>
-<figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/softwarearchitectuur.svg" alt="De frontend vraagt via een API iets aan de backend, die gegevens leest of schrijft in de database." loading="lazy"><figcaption>Volg de aanvraag van het uitleenscherm naar de regel en de voorraad. <span class="beeldbron">Bron: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model">SE 2-schema op basis van MDN</a></span></figcaption></figure></div></article><article class="row b01-comment" data-reactie="e-eerste-versie" data-issues="F E"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><span class="label">Product</span><p>Probeer Uitlenen in de browserdemo met lokale voorraad. Onze fictieve v1 heeft gedeelde voorraad. Het scherm stuurt B01 en Uitlenen. De backend geeft melding en stand terug. De browserdemo bevat de v1-fout niet. Gebruik fictieve gegevens.</p>
-<ul class="b01-bewijs"><li><a href="b01/mvp2/index.html">Werkende browserdemo met lokale voorraad</a></li><li><a href="#b01-api-tabel">GET- en POST-voorbeelden</a></li></ul></div></article><article class="row b01-comment" data-reactie="e-klantproef" data-issues="G H"><div class="symbol" data-icon="square" aria-hidden="true"></div><div class="detail"><span class="label">Marketing</span><p>Een teamgenoot speelde de verhuurmedewerker in de fictieve v1-proef. Kan die B01 nog meegeven? Bij 0 klikte die toch op Uitlenen. Ik hielp pas daarna. Kwaliteit, wat zag jij?</p>
-<figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-klantproef.svg" alt="Een schets van het scherm bij voorraad 0 met een actieve uitleenknop en de vraag of opnieuw uitlenen kan." loading="lazy"><figcaption>Fictieve waarneming uit de klantproef bij voorraad 0. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/archief/sportclub-product.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure></div></article><article class="row b01-comment" data-reactie="e-fout-melding" data-issues="H G E"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><span class="label">Kwaliteit</span><p>Fictieve v1: start 1 geeft Gelukt en 0 (slaagt). Start 0 geeft Gelukt en -1 (faalt). Zonder scherm vergelijken we bij dezelfde POST melding en opgeslagen stand. Product, laat bij 0 de voorraad gelijk.</p>
-<figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-eerste-proeven.svg" alt="Vergelijking van de verwachtingen met beide fictieve v1-proeven. Bij start 0 verschijnt Gelukt en wordt de voorraad −1." loading="lazy"><figcaption>Eerste proeven in v1. De afwijking bij start 0 is het verbeterpunt. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/b01-testnotitie.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="#ticket-c" data-open-ticket>De verwachtingen in D</a></li><li><a href="afbeeldingen/b01-eerste-proeven.svg">Fictieve eerste testnotitie</a></li></ul></div></article><article class="row b01-comment" data-reactie="e-verbeterpunt" data-issues="E H F"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><span class="label">Manager</span><p>Product, weiger uitlenen bij 0. Bij 1 moet uitlenen blijven werken. Kwaliteit, gebruik dezelfde beginstanden. Ik deel het verbeterpunt in I.</p>
-<ul class="b01-bewijs"><li><a href="#ticket-i" data-open-ticket>Van testfout naar verbetering in I</a></li></ul></div></article></template>
-<template id="b01-gesprek-i"><article class="row b01-comment" data-reactie="i-wijziging" data-issues="I J K"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><span class="label">Product</span><p>Voor v2 controleert Code.gs de voorraad vóór het opslaan. Bij 0 stopt de regel. Bij 1 schrijft die 0. Klantwaarde staat bij J onder D. Kwaliteit, test de verbeterde versie.</p>
-<ul class="b01-bewijs"><li><a href="b01/mvp3/code.gs">Verbeterde uitleenregel in Code.gs</a></li><li><a href="#ticket-j" data-open-ticket>Klantwaarde van Marketing J</a></li></ul></div></article><article class="row b01-comment" data-reactie="i-herstelvraag" data-issues="K I"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><span class="label">Kwaliteit</span><p>Ik herhaal beide proeven uit E met dezelfde beginstanden. Controleer ik bij 0 de melding én de stand?</p>
+<figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/softwarearchitectuur.svg" alt="De frontend vraagt via een API iets aan de backend, die gegevens leest of schrijft in de database." loading="lazy"><figcaption>Volg de aanvraag van het uitleenscherm naar de regel en de voorraad. <span class="beeldbron">Bron: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/The_web_standards_model">SE 2-schema op basis van MDN</a></span></figcaption></figure></div></article><article class="row b01-comment" data-reactie="e-eerste-versie" data-issues="F E"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Product</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-e-eerste-versie" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Hier is een demo om Uitlenen te proberen.</p>
+<p><strong>Product (F)</strong></p>
+<p><strong>Link naar code of commit:</strong> De fictieve v1-code is niet apart vastgelegd. De <a href="b01/mvp3/code.gs">huidige regel in Code.gs</a> hoort bij de verbeterde versie.</p>
+<p><strong>Link naar vaste eerste versie of demo:</strong> <a href="b01/mvp2/index.html">Browserdemo</a> met lokale voorraad. Onze fictieve v1 gebruikt gedeelde voorraad. Het scherm stuurt B01 en Uitlenen. De backend geeft melding en stand terug. De browserdemo bevat de v1-fout niet. Gebruik fictieve gegevens.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-e-eerste-versie" hidden><code>Hier is een demo om Uitlenen te proberen.
+
+**Product (F)**
+
+**Link naar code of commit:** De fictieve v1-code is niet apart vastgelegd. De [huidige regel in Code.gs](b01/mvp3/Code.gs) hoort bij de verbeterde versie.
+
+**Link naar vaste eerste versie of demo:** [Browserdemo](b01/mvp2/index.html) met lokale voorraad. Onze fictieve v1 gebruikt gedeelde voorraad. Het scherm stuurt B01 en Uitlenen. De backend geeft melding en stand terug. De browserdemo bevat de v1-fout niet. Gebruik fictieve gegevens.</code></pre><ul class="b01-bewijs"><li><a href="b01/mvp2/index.html">Werkende browserdemo met lokale voorraad</a></li><li><a href="#b01-api-tabel">GET- en POST-voorbeelden</a></li></ul></div></article><article class="row b01-comment" data-reactie="e-klantproef" data-issues="G H"><div class="symbol" data-icon="square" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Marketing</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-e-klantproef" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p><strong>Marketing (G)</strong></p>
+<p><strong>Klantproef (wat de gebruiker zag, deed of zei, plus versielink):</strong> Fictieve v1-proef: een teamgenoot speelde de verhuurmedewerker. Ik vroeg of die B01 nog kon meegeven. Bij voorraad 0 klikte die toch op Uitlenen. Ik hielp pas daarna. Er is geen aparte v1-demolink. De <a href="b01/mvp2/index.html">browserdemo uit F</a> bevat deze fout niet.</p>
+<p>Kwaliteit, wat zag jij?</p>
+</div><pre class="b01-comment-source" id="b01-markdown-e-klantproef" hidden><code>**Marketing (G)**
+
+**Klantproef (wat de gebruiker zag, deed of zei, plus versielink):** Fictieve v1-proef: een teamgenoot speelde de verhuurmedewerker. Ik vroeg of die B01 nog kon meegeven. Bij voorraad 0 klikte die toch op Uitlenen. Ik hielp pas daarna. Er is geen aparte v1-demolink. De [browserdemo uit F](b01/mvp2/index.html) bevat deze fout niet.
+
+Kwaliteit, wat zag jij?</code></pre><figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-klantproef.svg" alt="Een schets van het scherm bij voorraad 0 met een actieve uitleenknop en de vraag of opnieuw uitlenen kan." loading="lazy"><figcaption>Fictieve waarneming uit de klantproef bij voorraad 0. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/archief/sportclub-product.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure></div></article><article class="row b01-comment" data-reactie="e-fout-melding" data-issues="H G E"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Kwaliteit</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-e-fout-melding" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Dit zijn de fictieve eerste tests van v1.</p>
+<p><strong>Kwaliteit (H)</strong></p>
+<p><strong>Links naar D (verwachtingen) en geteste versie:</strong> <a href="#ticket-c">Testplan C onder D</a> en <a href="afbeeldingen/b01-eerste-proeven.svg">fictieve v1-testnotitie</a>. Geen aparte werkende v1-versie vastgelegd.</p>
+<p><strong>Gewone situatie (eerste uitkomst en oordeel):</strong> Start 1, Uitlenen: Gelukt, voorraad 0. Klopt met de verwachting.</p>
+<p><strong>Lastige situatie (eerste uitkomst en oordeel):</strong> Start 0, Uitlenen: Gelukt, voorraad -1. Fout.</p>
+<p><strong>Backendproef zonder scherm (indien van toepassing):</strong> Zonder scherm vergelijken we bij dezelfde POST de melding en opgeslagen stand. Een afzonderlijke uitgevoerde API-proef is niet vastgelegd.</p>
+<p><strong>Gekozen verbeterpunt:</strong> Weiger uitlenen bij 0. Laat de voorraad op 0 staan.</p>
+<p><strong>Actions-link (indien gebruikt):</strong> Geen Actions-run van de fictieve v1 vastgelegd.</p>
+<p>Product, kun je dit herstellen?</p>
+</div><pre class="b01-comment-source" id="b01-markdown-e-fout-melding" hidden><code>Dit zijn de fictieve eerste tests van v1.
+
+**Kwaliteit (H)**
+
+**Links naar D (verwachtingen) en geteste versie:** [Testplan C onder D](#ticket-c) en [fictieve v1-testnotitie](afbeeldingen/b01-eerste-proeven.svg). Geen aparte werkende v1-versie vastgelegd.
+
+**Gewone situatie (eerste uitkomst en oordeel):** Start 1, Uitlenen: Gelukt, voorraad 0. Klopt met de verwachting.
+
+**Lastige situatie (eerste uitkomst en oordeel):** Start 0, Uitlenen: Gelukt, voorraad -1. Fout.
+
+**Backendproef zonder scherm (indien van toepassing):** Zonder scherm vergelijken we bij dezelfde POST de melding en opgeslagen stand. Een afzonderlijke uitgevoerde API-proef is niet vastgelegd.
+
+**Gekozen verbeterpunt:** Weiger uitlenen bij 0. Laat de voorraad op 0 staan.
+
+**Actions-link (indien gebruikt):** Geen Actions-run van de fictieve v1 vastgelegd.
+
+Product, kun je dit herstellen?</code></pre><figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-eerste-proeven.svg" alt="Vergelijking van de verwachtingen met beide fictieve v1-proeven. Bij start 0 verschijnt Gelukt en wordt de voorraad −1." loading="lazy"><figcaption>Eerste proeven in v1. De afwijking bij start 0 is het verbeterpunt. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/b01-testnotitie.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="#ticket-c" data-open-ticket>De verwachtingen in D</a></li><li><a href="afbeeldingen/b01-eerste-proeven.svg">Fictieve eerste testnotitie</a></li></ul></div></article><article class="row b01-comment" data-reactie="e-verbeterpunt" data-issues="E H F"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Manager</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-e-verbeterpunt" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>We pakken eerst de fout bij 0 aan.</p>
+<p><strong>Manager (E)</strong></p>
+<p><strong>Afstemming (invoer, verwerking, uitvoer, foutgedrag, eigenaar):</strong> Het scherm stuurt B01 en Uitlenen. De backend controleert de voorraad. Die geeft melding en stand terug. Product past de regel aan. Kwaliteit test ook zonder scherm.</p>
+<p><strong>Open punt voor I (na H):</strong> Weiger uitlenen bij 0. Bij 1 moet uitlenen blijven werken.</p>
+<p><strong>E aanvullen zodra bekend (twee uitkomsten, één verbeterpunt, links naar D):</strong> Zie <a href="#ticket-d">D</a> voor de verwachtingen en <a href="#ticket-h">H</a> voor beide fictieve v1-uitkomsten. Bij 0 wordt de stand -1. Dat is het verbeterpunt voor I.</p>
+<p>Kwaliteit, gebruik straks dezelfde beginstanden.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-e-verbeterpunt" hidden><code>We pakken eerst de fout bij 0 aan.
+
+**Manager (E)**
+
+**Afstemming (invoer, verwerking, uitvoer, foutgedrag, eigenaar):** Het scherm stuurt B01 en Uitlenen. De backend controleert de voorraad. Die geeft melding en stand terug. Product past de regel aan. Kwaliteit test ook zonder scherm.
+
+**Open punt voor I (na H):** Weiger uitlenen bij 0. Bij 1 moet uitlenen blijven werken.
+
+**E aanvullen zodra bekend (twee uitkomsten, één verbeterpunt, links naar D):** Zie [D](#ticket-d) voor de verwachtingen en [H](#ticket-h) voor beide fictieve v1-uitkomsten. Bij 0 wordt de stand -1. Dat is het verbeterpunt voor I.
+
+Kwaliteit, gebruik straks dezelfde beginstanden.</code></pre><ul class="b01-bewijs"><li><a href="#ticket-i" data-open-ticket>Van testfout naar verbetering in I</a></li></ul></div></article></template>
+<template id="b01-gesprek-i"><article class="row b01-comment" data-reactie="i-wijziging" data-issues="I J K"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Product</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-i-wijziging" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Ik heb de regel voor v2 aangepast.</p>
+<p><strong>Product (I)</strong></p>
+<p><strong>Verbeterpunt uit E:</strong> Zie <a href="#ticket-h">H onder E</a>: bij voorraad 0 lukte uitlenen toch en werd de stand -1.</p>
+<p><strong>Wijziging en behouden gedrag:</strong> Controleer de voorraad vóór het opslaan. Bij 0 stopt de regel zonder wijziging. Bij 1 schrijft de regel 0, zoals eerst.</p>
+<p><strong>Links naar commit en vaste verbeterde versie:</strong> Zie de <a href="b01/mvp3/code.gs">verbeterde Code.gs</a> en de live demo in mijn volgende reactie. Geen aparte leerlingcommit of vaste live revisie vastgelegd.</p>
+<p>Klantwaarde staat bij J onder D. Kwaliteit, test de verbeterde versie.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-i-wijziging" hidden><code>Ik heb de regel voor v2 aangepast.
+
+**Product (I)**
+
+**Verbeterpunt uit E:** Zie [H onder E](#ticket-h): bij voorraad 0 lukte uitlenen toch en werd de stand -1.
+
+**Wijziging en behouden gedrag:** Controleer de voorraad vóór het opslaan. Bij 0 stopt de regel zonder wijziging. Bij 1 schrijft de regel 0, zoals eerst.
+
+**Links naar commit en vaste verbeterde versie:** Zie de [verbeterde Code.gs](b01/mvp3/Code.gs) en de live demo in mijn volgende reactie. Geen aparte leerlingcommit of vaste live revisie vastgelegd.
+
+Klantwaarde staat bij J onder D. Kwaliteit, test de verbeterde versie.</code></pre><ul class="b01-bewijs"><li><a href="b01/mvp3/code.gs">Verbeterde uitleenregel in Code.gs</a></li><li><a href="#ticket-j" data-open-ticket>Klantwaarde van Marketing J</a></li></ul></div></article><article class="row b01-comment" data-reactie="i-herstelvraag" data-issues="K I"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><span class="label">Kwaliteit</span><p>Ik herhaal beide proeven uit E met dezelfde beginstanden. Controleer ik bij 0 de melding én de stand?</p>
 </div></article><article class="row b01-comment" data-reactie="i-antwoord" data-issues="I K"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><span class="label">Product</span><p>Controleer beide. Zie de POST-tabel. Open de bestaande live demo met gedeelde voorraad via je Fioretti-account.</p>
-<ul class="b01-bewijs"><li><a href="#api-post">POST-antwoord voor beide beginstanden</a></li><li><a href="https://script.google.com/a/macros/fioretti.nl/s/AKfycbxrOjdqqjA7GPrKtlBYvnGdLp1HcaQOFWd119Lif9gumZDlG8_TrxN58FqqHkL-Ar_R/exec">Live B01-demo voor Fioretti</a></li></ul></div></article><article class="row b01-comment" data-reactie="i-hertests" data-issues="K I L"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><span class="label">Kwaliteit</span><p>Fictieve hertest v2: bij start 1 Gelukt en 0, net als v1. Bij start 0 Niet beschikbaar en 0. Beide slagen. De groene Actions-run is echt. Die test de voorraadregel met een nepsheet, niet de live demo.</p>
-<figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-hertests.svg" alt="Dezelfde beginstanden met de eerste uitkomst naast de hertest na de wijziging." loading="lazy"><figcaption>Hertests van v2. Bij start 1 blijft uitlenen werken en bij start 0 blijft de voorraad 0. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/b01-testnotitie.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="afbeeldingen/b01-hertests.svg">Fictieve hertestnotitie</a></li><li><a href="b01/tests/index.html">Automatische B01-tests</a></li><li><a href="b01/tests/voorraad.test.cjs">Testcode</a></li><li><a href="b01/resultaten.html#run-45409258866">Uitgevoerde groene Actions-run</a></li></ul></div></article><article class="row b01-comment" data-reactie="i-eindcontrole" data-issues="L P"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><span class="label">Manager</span><p>De voorbeeld-README opent de browserdemo. Voor de definitieve README kies ik de gedeelde demo hieronder. Ik controleerde bezoekerslinks in een privévenster en docenttoegang apart. Ik lever één README-link in via formulier #3.</p>
-<figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/testen/manager-readme.svg" alt="De team-README verwijst naar hoofdissue D, E, I, M en code." loading="lazy"><figcaption>Volg de link vanuit de README naar het bewijs en de geteste versie. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/c27d971ae92c3ec37a58c0e22b57069ef5247c89/se2/werkboeken/afbeeldingen/manager-readme.svg">SE 2-beeldbank, bijgewerkt voor de huidige leerlingroute</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="#b01-readme">Team-README met bewijslinks</a></li><li><a href="https://script.google.com/a/macros/fioretti.nl/s/AKfycbxrOjdqqjA7GPrKtlBYvnGdLp1HcaQOFWd119Lif9gumZDlG8_TrxN58FqqHkL-Ar_R/exec">Definitieve B01-demo met Fioretti-account</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSed-KMm5YDSjiJWeSc3e71JNCBLYuqv3zMjNY480sG4i90FWQ/viewform">Eindformulier #3</a></li><li><a href="#b01-versies">Uitleg van de B01-versies</a></li></ul></div></article></template>
-<template id="b01-gesprek-m"><article class="row b01-comment" data-reactie="m-eigen-test" data-issues="M N P"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><span class="label">Kwaliteit</span><p>Mijn grensproef uit I: v1 gaf -1, v2 bleef op 0. Product, waar zie je waarom in de code? Hierna wil ik de live demo testen.</p>
-<ul class="b01-bewijs"><li><a href="#ticket-k" data-open-ticket>De hertests in I</a></li></ul></div></article><article class="row b01-comment" data-reactie="m-regel" data-issues="N M"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><span class="label">Product</span><p>Ik lees de voorraad. Bij 0 geeft de regel Niet beschikbaar en stopt vóór opslaan. Kwaliteit vond dat v1 toch afboekte. Na terugbrengen (stand 1) lukt uitlenen weer.</p>
-<figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-regel-v2.svg" alt="De uitleenregel leest de voorraad. Bij 0 stopt die zonder schrijven. Bij 1 schrijft die stand 0 en meldt Gelukt." loading="lazy"><figcaption>Wijs bij het mondeling aan waar v2 stopt en waar de regel wel schrijft. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/functie.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="b01/mvp3/code.gs">Uitleenregel in Code.gs</a></li></ul></div></article><article class="row b01-comment" data-reactie="m-klantkeuze" data-issues="O M"><div class="symbol" data-icon="square" aria-hidden="true"></div><div class="detail"><span class="label">Marketing</span><p>Mijn klantwens in D: direct zien of B01 vrij is. De teamproef toonde waarom de melding duidelijk moet zijn. Wil de verhuurder elk balletje volgen? Dan onderzoek ik met Product de gegevens opnieuw. €19 blijft een aanname.</p>
-<ul class="b01-bewijs"><li><a href="#ticket-d" data-open-ticket>De klantvraag en keuze in D</a></li><li><a href="#ticket-j" data-open-ticket>Klantwaarde en aanname</a></li></ul></div></article><article class="row b01-comment" data-reactie="m-antwoord-op-klantkeuze" data-issues="O N"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><span class="label">Product</span><p>Eén getal vertelt hoeveel balletjes vrij zijn. Een record per balletje vertelt welk balletje weg is. Dat is in v2 niet gebouwd.</p>
-</div></article><article class="row b01-comment" data-reactie="m-samenwerking" data-issues="P M"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><span class="label">Manager</span><p>Ik wijs de README-links naar E en I aan. Kwaliteit vroeg naar de opgeslagen stand. Daardoor wist Product wat moest veranderen. Volgende keer spreken we vooraf stand én melding af.</p>
-<figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/testen/manager-mondeling.svg" alt="Het team bespreekt het knelpunt, verbetert de regel en laat beide hertests opnieuw slagen." loading="lazy"><figcaption>Bij de uitleg wijst Manager aan wie het knelpunt vond, wie de regel aanpaste en wat de hertest liet zien. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/c27d971ae92c3ec37a58c0e22b57069ef5247c89/se2/werkboeken/afbeeldingen/manager-mondeling.svg">SE 2-beeldbank</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="#b01-readme">Voorbeeld van onze team-README</a></li></ul></div></article></template>
+<ul class="b01-bewijs"><li><a href="#api-post">POST-antwoord voor beide beginstanden</a></li><li><a href="https://script.google.com/a/macros/fioretti.nl/s/AKfycbxrOjdqqjA7GPrKtlBYvnGdLp1HcaQOFWd119Lif9gumZDlG8_TrxN58FqqHkL-Ar_R/exec">Live B01-demo voor Fioretti</a></li></ul></div></article><article class="row b01-comment" data-reactie="i-hertests" data-issues="K I L"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Kwaliteit</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-i-hertests" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Fictieve hertest van v2 met dezelfde beginstanden en invoer.</p>
+<p><strong>Kwaliteit (K)</strong></p>
+<p><strong>Gewone situatie (hertestuitkomst en oordeel):</strong> Start 1, Uitlenen: Gelukt, voorraad 0. Slaagt, net als v1.</p>
+<p><strong>Lastige situatie (hertestuitkomst en oordeel):</strong> Start 0, Uitlenen: Niet beschikbaar, voorraad 0. Slaagt. De fout uit v1 is weg.</p>
+<p><strong>Actions-link (indien gebruikt):</strong> De <a href="b01/resultaten.html#run-45409258866">groene run</a> is een echte historische Actions-run. Die test de voorraadregel met een nepsheet, niet de live demo.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-i-hertests" hidden><code>Fictieve hertest van v2 met dezelfde beginstanden en invoer.
+
+**Kwaliteit (K)**
+
+**Gewone situatie (hertestuitkomst en oordeel):** Start 1, Uitlenen: Gelukt, voorraad 0. Slaagt, net als v1.
+
+**Lastige situatie (hertestuitkomst en oordeel):** Start 0, Uitlenen: Niet beschikbaar, voorraad 0. Slaagt. De fout uit v1 is weg.
+
+**Actions-link (indien gebruikt):** De [groene run](b01/resultaten.html#run-45409258866) is een echte historische Actions-run. Die test de voorraadregel met een nepsheet, niet de live demo.</code></pre><figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-hertests.svg" alt="Dezelfde beginstanden met de eerste uitkomst naast de hertest na de wijziging." loading="lazy"><figcaption>Hertests van v2. Bij start 1 blijft uitlenen werken en bij start 0 blijft de voorraad 0. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/b01-testnotitie.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="afbeeldingen/b01-hertests.svg">Fictieve hertestnotitie</a></li><li><a href="b01/tests/index.html">Automatische B01-tests</a></li><li><a href="b01/tests/voorraad.test.cjs">Testcode</a></li><li><a href="b01/resultaten.html#run-45409258866">Uitgevoerde groene Actions-run</a></li></ul></div></article><article class="row b01-comment" data-reactie="i-eindcontrole" data-issues="L P"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Manager</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-i-eindcontrole" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p><strong>Manager (L)</strong></p>
+<p><strong>README-links (D, E, I, M, code en demo):</strong> <a href="#b01-readme">Voorbeeld-README</a> met D, E, I, M en code. Die opent de browserdemo. Voor de definitieve README kies ik de gedeelde demo hieronder. De aangepaste README is niet apart vastgelegd.</p>
+<p><strong>Eindcheck (geteste versie, openbare links in privévenster, docenttoegang, zichtbare persoonsgegevens weg):</strong> In het voorbeeld controleerde ik bezoekerslinks in een privévenster en docenttoegang apart. Een live hertest en het verwijderen van persoonsgegevens zijn niet vastgelegd.</p>
+<p><strong>Eén team-README-link uiterlijk op de einddeadline (formulier #3):</strong> Ik lever uiterlijk 9 december om 16.00 uur één team-README-link in via formulier #3. De inzending zelf is niet vastgelegd.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-i-eindcontrole" hidden><code>**Manager (L)**
+
+**README-links (D, E, I, M, code en demo):** [Voorbeeld-README](#b01-readme) met D, E, I, M en code. Die opent de browserdemo. Voor de definitieve README kies ik de gedeelde demo hieronder. De aangepaste README is niet apart vastgelegd.
+
+**Eindcheck (geteste versie, openbare links in privévenster, docenttoegang, zichtbare persoonsgegevens weg):** In het voorbeeld controleerde ik bezoekerslinks in een privévenster en docenttoegang apart. Een live hertest en het verwijderen van persoonsgegevens zijn niet vastgelegd.
+
+**Eén team-README-link uiterlijk op de einddeadline (formulier #3):** Ik lever uiterlijk 9 december om 16.00 uur één team-README-link in via formulier #3. De inzending zelf is niet vastgelegd.</code></pre><figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/testen/manager-readme.svg" alt="De team-README verwijst naar hoofdissue D, E, I, M en code." loading="lazy"><figcaption>Volg de link vanuit de README naar het bewijs en de geteste versie. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/c27d971ae92c3ec37a58c0e22b57069ef5247c89/se2/werkboeken/afbeeldingen/manager-readme.svg">SE 2-beeldbank, bijgewerkt voor de huidige leerlingroute</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="#b01-readme">Team-README met bewijslinks</a></li><li><a href="https://script.google.com/a/macros/fioretti.nl/s/AKfycbxrOjdqqjA7GPrKtlBYvnGdLp1HcaQOFWd119Lif9gumZDlG8_TrxN58FqqHkL-Ar_R/exec">Definitieve B01-demo met Fioretti-account</a></li><li><a href="https://docs.google.com/forms/d/e/1FAIpQLSed-KMm5YDSjiJWeSc3e71JNCBLYuqv3zMjNY480sG4i90FWQ/viewform">Eindformulier #3</a></li><li><a href="#b01-versies">Uitleg van de B01-versies</a></li></ul></div></article></template>
+<template id="b01-gesprek-m"><article class="row b01-comment" data-reactie="m-eigen-test" data-issues="M N P"><div class="symbol" data-icon="diamond" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Kwaliteit</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-m-eigen-test" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Product, kun je in de code aanwijzen waarom de grensproef nu slaagt?</p>
+<p><strong>Kwaliteit (M)</strong></p>
+<p><strong>Eigen testwerk en link:</strong> Mijn <a href="#ticket-k">fictieve hertests onder I</a>: v1 gaf -1, v2 blijft op 0.</p>
+<p><strong>Technische uitleg:</strong> Invoer: B01 en Uitlenen bij voorraad 0. De regel leest 0, weigert en slaat niets op. Uitvoer: Niet beschikbaar en stand 0. Bij start 1 verwacht ik Gelukt en stand 0.</p>
+<p><strong>Bijdrage teamgenoot, effect en volgende stap:</strong> Product zette de controle vóór het opslaan. Daardoor blijft de stand bij 0 gelijk. Mijn volgende stap is de live demo testen.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-m-eigen-test" hidden><code>Product, kun je in de code aanwijzen waarom de grensproef nu slaagt?
+
+**Kwaliteit (M)**
+
+**Eigen testwerk en link:** Mijn [fictieve hertests onder I](#ticket-k): v1 gaf -1, v2 blijft op 0.
+
+**Technische uitleg:** Invoer: B01 en Uitlenen bij voorraad 0. De regel leest 0, weigert en slaat niets op. Uitvoer: Niet beschikbaar en stand 0. Bij start 1 verwacht ik Gelukt en stand 0.
+
+**Bijdrage teamgenoot, effect en volgende stap:** Product zette de controle vóór het opslaan. Daardoor blijft de stand bij 0 gelijk. Mijn volgende stap is de live demo testen.</code></pre><ul class="b01-bewijs"><li><a href="#ticket-k" data-open-ticket>De hertests in I</a></li></ul></div></article><article class="row b01-comment" data-reactie="m-regel" data-issues="N M"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Product</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-m-regel" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p>Ja, kijk naar de controle vóór het opslaan.</p>
+<p><strong>Product (N)</strong></p>
+<p><strong>Eigen code of ontwerp en link:</strong> Mijn <a href="b01/mvp3/code.gs">uitleenregel in Code.gs</a>.</p>
+<p><strong>Technische uitleg:</strong> Uitlenen bij 0: lees de stand, geef Niet beschikbaar en schrijf niets. Na terugbrengen is de stand 1. Bij uitlenen schrijft de regel dan 0 en geeft Gelukt.</p>
+<p><strong>Bijdrage teamgenoot, effect en volgende stap:</strong> Kwaliteit vond dat v1 bij 0 toch afboekte. Daardoor wist ik welke regel moest veranderen. Volgende stap: met Kwaliteit de live demo controleren.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-m-regel" hidden><code>Ja, kijk naar de controle vóór het opslaan.
+
+**Product (N)**
+
+**Eigen code of ontwerp en link:** Mijn [uitleenregel in Code.gs](b01/mvp3/Code.gs).
+
+**Technische uitleg:** Uitlenen bij 0: lees de stand, geef Niet beschikbaar en schrijf niets. Na terugbrengen is de stand 1. Bij uitlenen schrijft de regel dan 0 en geeft Gelukt.
+
+**Bijdrage teamgenoot, effect en volgende stap:** Kwaliteit vond dat v1 bij 0 toch afboekte. Daardoor wist ik welke regel moest veranderen. Volgende stap: met Kwaliteit de live demo controleren.</code></pre><figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/b01-regel-v2.svg" alt="De uitleenregel leest de voorraad. Bij 0 stopt die zonder schrijven. Bij 1 schrijft die stand 0 en meldt Gelukt." loading="lazy"><figcaption>Wijs bij het mondeling aan waar v2 stopt en waar de regel wel schrijft. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/e0a289f7937afd0901d2500c9bc8ed4cfc78fcf0/se2/afbeeldingen/functie.svg">SE 2-beeldbank, aangepast voor deze fase</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="b01/mvp3/code.gs">Uitleenregel in Code.gs</a></li></ul></div></article><article class="row b01-comment" data-reactie="m-klantkeuze" data-issues="O M"><div class="symbol" data-icon="square" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Marketing</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-m-klantkeuze" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p><strong>Marketing (O)</strong></p>
+<p><strong>Eigen klantkeuze of klantproef en link:</strong> Mijn <a href="#ticket-d">klantwens onder D</a>: direct zien of B01 vrij is. De <a href="#ticket-g">klantproef</a> liet zien waarom een duidelijke melding nodig is. €19 blijft een aanname.</p>
+<p><strong>Technische uitleg:</strong> Bij B01 en Uitlenen leest de regel de voorraad. Bij 0 weigert die en blijft de stand 0. Bij 1 lukt uitlenen en wordt de stand 0.</p>
+<p><strong>Bijdrage teamgenoot, effect en volgende stap:</strong> Product koos één voorraadgetal. Dat past bij mijn klantwens. Wil de verhuurder elk balletje volgen? Dan onderzoek ik met Product welke gegevens we nodig hebben.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-m-klantkeuze" hidden><code>**Marketing (O)**
+
+**Eigen klantkeuze of klantproef en link:** Mijn [klantwens onder D](#ticket-d): direct zien of B01 vrij is. De [klantproef](#ticket-g) liet zien waarom een duidelijke melding nodig is. €19 blijft een aanname.
+
+**Technische uitleg:** Bij B01 en Uitlenen leest de regel de voorraad. Bij 0 weigert die en blijft de stand 0. Bij 1 lukt uitlenen en wordt de stand 0.
+
+**Bijdrage teamgenoot, effect en volgende stap:** Product koos één voorraadgetal. Dat past bij mijn klantwens. Wil de verhuurder elk balletje volgen? Dan onderzoek ik met Product welke gegevens we nodig hebben.</code></pre><ul class="b01-bewijs"><li><a href="#ticket-d" data-open-ticket>De klantvraag en keuze in D</a></li><li><a href="#ticket-j" data-open-ticket>Klantwaarde en aanname</a></li></ul></div></article><article class="row b01-comment" data-reactie="m-antwoord-op-klantkeuze" data-issues="O N"><div class="symbol" data-icon="triangle" aria-hidden="true"></div><div class="detail"><span class="label">Product</span><p>Eén getal vertelt hoeveel balletjes vrij zijn. Een record per balletje vertelt welk balletje weg is. Dat is in v2 niet gebouwd.</p>
+</div></article><article class="row b01-comment" data-reactie="m-samenwerking" data-issues="P M"><div class="symbol" data-icon="circle" aria-hidden="true"></div><div class="detail"><div class="b01-comment-header"><span class="label">Manager</span><button type="button" class="button-quiet b01-markdown-toggle" data-b01-markdown-toggle aria-controls="b01-markdown-m-samenwerking" aria-expanded="false">Markdown</button></div><div class="b01-comment-preview" data-b01-preview><p><strong>Manager (P)</strong></p>
+<p><strong>Eigen teamafspraak of bewijslink:</strong> Mijn <a href="#b01-readme">team-README</a> verwijst naar E en I. Ik gaf het verbeterpunt door aan Product.</p>
+<p><strong>Technische uitleg:</strong> Bij B01 en Uitlenen leest de regel de voorraad. Bij 0 stopt die vóór het opslaan. De melding is Niet beschikbaar en de stand blijft 0.</p>
+<p><strong>Bijdrage teamgenoot, effect en volgende stap:</strong> Kwaliteit vroeg naar de opgeslagen stand. Daardoor wist Product wat moest veranderen. Volgende keer spreken we vooraf stand én melding af.</p>
+</div><pre class="b01-comment-source" id="b01-markdown-m-samenwerking" hidden><code>**Manager (P)**
+
+**Eigen teamafspraak of bewijslink:** Mijn [team-README](#b01-readme) verwijst naar E en I. Ik gaf het verbeterpunt door aan Product.
+
+**Technische uitleg:** Bij B01 en Uitlenen leest de regel de voorraad. Bij 0 stopt die vóór het opslaan. De melding is Niet beschikbaar en de stand blijft 0.
+
+**Bijdrage teamgenoot, effect en volgende stap:** Kwaliteit vroeg naar de opgeslagen stand. Daardoor wist Product wat moest veranderen. Volgende keer spreken we vooraf stand én melding af.</code></pre><figure class="stapbeeld"><img class="inhoudsbeeld" src="afbeeldingen/testen/manager-mondeling.svg" alt="Het team bespreekt het knelpunt, verbetert de regel en laat beide hertests opnieuw slagen." loading="lazy"><figcaption>Bij de uitleg wijst Manager aan wie het knelpunt vond, wie de regel aanpaste en wat de hertest liet zien. <span class="beeldbron">Bron: <a href="https://github.com/fio-lisse/se2-start/blob/c27d971ae92c3ec37a58c0e22b57069ef5247c89/se2/werkboeken/afbeeldingen/manager-mondeling.svg">SE 2-beeldbank</a></span></figcaption></figure><ul class="b01-bewijs"><li><a href="#b01-readme">Voorbeeld van onze team-README</a></li></ul></div></article></template>
 <template id="mondelingvragen">
   <ol class="mondelingvragen">
     <li><strong>Eigen bijdrage:</strong> Wat heb jij gedaan, welke keuze maakte je en wat was het effect?</li>
@@ -536,6 +749,16 @@ matrix.addEventListener('click', event => {
   else openTicket(button);
 });
 
+if (example) $('stagebody').addEventListener('click', event => {
+  const toggle = event.target.closest('[data-b01-markdown-toggle]');
+  if (!toggle) return;
+  const showSource = toggle.getAttribute('aria-expanded') === 'false';
+  $(toggle.getAttribute('aria-controls')).hidden = !showSource;
+  toggle.closest('.b01-comment').querySelector('[data-b01-preview]').hidden = showSource;
+  toggle.setAttribute('aria-expanded', String(showSource));
+  toggle.textContent = showSource ? 'Preview' : 'Markdown';
+});
+
 function closeTicket() {
   if (!active) return;
   const selected = active;
@@ -582,4 +805,4 @@ function openLinkedTicket() {
 }
 document.addEventListener('DOMContentLoaded', openLinkedTicket);
 window.addEventListener('hashchange', () => queueMicrotask(openLinkedTicket));
-</script><footer class="broncommit" data-broncommit="17a9033da9d4b62c8306290333bfa3a475ddb1a0"><strong>v7.</strong> Broncommit <a href="https://github.com/fio-lisse/se2-start/commit/17a9033da9d4b62c8306290333bfa3a475ddb1a0"><code>17a9033</code></a></footer></body></html>
+</script><footer class="broncommit" data-broncommit="0a00d691e42279b36f4a82f9fbbae3dbfb298e58"><strong>v8.</strong> Broncommit <a href="https://github.com/fio-lisse/se2-start/commit/0a00d691e42279b36f4a82f9fbbae3dbfb298e58"><code>0a00d69</code></a></footer></body></html>

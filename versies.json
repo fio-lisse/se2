@@ -1,5 +1,5 @@
 {
-  "current": "v7",
+  "current": "v8",
   "firstStudentVersion": "v1",
   "history": [
     {
@@ -49,6 +49,12 @@
       "date": "2026-11-29",
       "commit": "944784c52071e9a81baf490e8deb4b90f44cbedb",
       "change": "Kortere tickets, B01-gesprekken en rubricteksten. Kernbegrippen openen boven het huidige ticket. Issue, Repository, README en Commit hebben eigen Kennisbankkaarten. Ontwerpcheck, Werkcheck en beide formulieren staan bijeen in de rubric. Bestaand leerlingwerk blijft geldig."
+    },
+    {
+      "version": "v8",
+      "date": "2026-11-29",
+      "commit": "a0927994cf9be66e36d13136881a73a0649acb7a",
+      "change": "Zestien ingevulde rolbijdragen in B01 met Markdown en Preview. De 53 invulveldlabels zijn gecontroleerd en staan gelijk in Issues en B01."
     }
   ]
 }

@@ -311,7 +311,7 @@ const mountCopyControls = (() => {
       prepare(button, button.closest('.copy-card').querySelector('.copy-content'), label,
         button.dataset.copy === 'gemini' ? 'gemini-hulpvraag.txt' : button.dataset.copy + '.md');
     }
-    for (const source of main.querySelectorAll('pre, img.inhoudsbeeld:not(.begripkaart-beeld), img.b01-balletje')) {
+    for (const source of main.querySelectorAll('pre:not(.b01-comment-source), img.inhoudsbeeld:not(.begripkaart-beeld), img.b01-balletje')) {
       if (source.parentElement.classList.contains('copy-target')) continue;
       const image = source instanceof HTMLImageElement;
       const markdown = source.classList.contains('markdown');
