@@ -1,12 +1,12 @@
 {
-  "current": "v6 | Issues en centrale planning",
+  "current": "v7",
   "firstStudentVersion": "v1",
   "history": [
     {
       "version": "v0",
       "date": "2026-11-25",
       "commit": "0968083c37e21056c897a8e170604ec8d2def406",
-      "change": "Besloten ontwikkelpreview; v1 blijft gereserveerd voor de eerste leerlingpublicatie."
+      "change": "Besloten ontwikkelpreview. De naam v1 blijft gereserveerd voor de eerste leerlingpublicatie."
     },
     {
       "version": "v1",
@@ -43,6 +43,12 @@
       "date": "2026-11-29",
       "commit": "871a0165ae2d17bc562993078d93e1ab11e1ea25",
       "change": "Issues als vaste leerlingroute met vier hoofdissues en centrale planning. Compacte kopieerblokken, gekoppelde voorgangers, voortgang wissen bij de matrix en vroeg toegang tot mondelingvoorbereiding."
+    },
+    {
+      "version": "v7",
+      "date": "2026-11-29",
+      "commit": "944784c52071e9a81baf490e8deb4b90f44cbedb",
+      "change": "Kortere tickets, B01-gesprekken en rubricteksten. Kernbegrippen openen boven het huidige ticket. Issue, Repository, README en Commit hebben eigen Kennisbankkaarten. Ontwerpcheck, Werkcheck en beide formulieren staan bijeen in de rubric. Bestaand leerlingwerk blijft geldig."
     }
   ]
 }

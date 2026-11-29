@@ -2,23 +2,6 @@
 document.documentElement.classList.add('js');
 const issueProgressKey = 'se2-issues-progress';
 
-function confirmIssueProgressReset() {
-  return window.confirm('Wil je alle vinkjes in deze browser wissen?');
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  const reset = document.getElementById('progress-reset');
-  reset?.addEventListener('click', () => {
-    if (!confirmIssueProgressReset()) return;
-    const status = document.getElementById('progress-reset-status');
-    try {
-      localStorage.removeItem(issueProgressKey);
-      status.textContent = 'Voortgang gewist.';
-    } catch {
-      status.textContent = 'Voortgang kon niet worden gewist.';
-    }
-  });
-});
 (() => {
   const key = 'se2-thema';
   const root = document.documentElement;
@@ -76,30 +59,43 @@ function openAnchor(hash) {
   target.scrollIntoView();
 }
 
+function isInlineGlossaryLink(link) {
+  return link.hash && link.origin === location.origin && /^https?:$/.test(link.protocol) &&
+    link.pathname !== location.pathname && link.pathname.endsWith('/kennisbank.html');
+}
+
 const glossary = (() => {
   let active = null;
+  let overlay = null;
+  let latestRequest = 0;
+  let catalog = null;
+  let failure = null;
+  const overlayPrefix = 'inline-begrip-';
   const cardFor = panel => document.querySelector(`.begripkaart[aria-controls="${CSS.escape(panel.id)}"]`);
   const panelFor = target => target?.closest('dialog.begrip-paneel');
   const issue = new URLSearchParams(location.search).get('issue');
 
   function hide() {
     if (!active) return;
-    const card = cardFor(active);
-    active.close();
+    const panel = active;
     active = null;
+    panel.close();
+    if (panel.hasAttribute('data-inline-glossary')) {
+      panel.remove();
+      return;
+    }
+    const card = cardFor(panel);
     card?.setAttribute('aria-expanded', 'false');
     card?.focus({preventScroll: true});
   }
 
-  function sync() {
-    const target = anchorTarget(location.hash);
-    const panel = panelFor(target);
+  function show(panel, target) {
     if (panel !== active) {
       hide();
       if (panel) {
         active = panel;
         const back = panel.querySelector('[data-back-to-issues]');
-        if (/^[A-P]$/.test(issue ?? '')) back.hash = 'ticket-' + issue.toLowerCase();
+        if (back && /^[A-P]$/.test(issue ?? '')) back.hash = 'ticket-' + issue.toLowerCase();
         panel.showModal();
         cardFor(panel)?.setAttribute('aria-expanded', 'true');
       }
@@ -112,8 +108,80 @@ const glossary = (() => {
     return true;
   }
 
+  function sync() {
+    if (overlay) return true;
+    const target = anchorTarget(location.hash);
+    return show(panelFor(target), target);
+  }
+
+  function loadCatalog(url) {
+    const address = new URL(url.pathname, url.origin);
+    catalog ??= fetch(address).then(async response => {
+      if (!response.ok) throw new Error('Kennisbank niet bereikbaar');
+      return {address, source: new DOMParser().parseFromString(await response.text(), 'text/html')};
+    }).catch(error => {
+      catalog = null;
+      throw error;
+    });
+    return catalog;
+  }
+
+  function inlinePanel(source, address) {
+    const panel = document.importNode(source, true);
+    panel.setAttribute('data-inline-glossary', '');
+    panel.querySelector('[data-back-to-issues]')?.remove();
+    panel.id = overlayPrefix + panel.id;
+    for (const anchor of panel.querySelectorAll('[id]')) anchor.id = overlayPrefix + anchor.id;
+    for (const element of [panel, ...panel.querySelectorAll('*')]) {
+      for (const attribute of ['href', 'src']) {
+        const value = element.getAttribute(attribute);
+        if (value) element.setAttribute(attribute, new URL(value, address).href);
+      }
+      for (const attribute of ['aria-labelledby', 'aria-describedby', 'aria-controls']) {
+        const value = element.getAttribute(attribute);
+        if (value) element.setAttribute(attribute, value.split(/\s+/).map(id => overlayPrefix + id).join(' '));
+      }
+    }
+    return panel;
+  }
+
+  async function openInline(link) {
+    const request = ++latestRequest;
+    const position = overlay ?? {trigger: link, x: scrollX, y: scrollY};
+    const url = new URL(link.href);
+    failure?.remove();
+    try {
+      const {address, source} = await loadCatalog(url);
+      if (request !== latestRequest || !position.trigger.isConnected) return;
+      const target = source.getElementById(decodeURIComponent(url.hash.slice(1)));
+      const concept = panelFor(target);
+      if (!concept) throw new Error('Begrip niet gevonden');
+      const panel = active?.id === overlayPrefix + concept.id ? active : inlinePanel(concept, address);
+      if (!panel.isConnected) {
+        document.querySelector('main').append(panel);
+        mountCopyControls(panel);
+      }
+      overlay = position;
+      show(panel, panel.querySelector('#' + CSS.escape(overlayPrefix + target.id)));
+    } catch {
+      if (request !== latestRequest || !link.isConnected) return;
+      failure = document.createElement('span');
+      failure.setAttribute('role', 'status');
+      failure.className = 'begrip-fout';
+      failure.textContent = 'Begrip kon niet worden geopend. Probeer opnieuw.';
+      link.after(failure);
+    }
+  }
+
   function close() {
-    if (history.state?.se2Glossary) {
+    if (overlay) {
+      const {trigger, x, y} = overlay;
+      overlay = null;
+      latestRequest++;
+      hide();
+      trigger.focus({preventScroll: true});
+      window.scrollTo({left: x, top: y, behavior: 'instant'});
+    } else if (history.state?.se2Glossary) {
       history.back();
     } else {
       history.replaceState(history.state, '', location.pathname + location.search);
@@ -131,8 +199,14 @@ const glossary = (() => {
       close();
       return;
     }
-    const link = event.target.closest('a[href^="#"]');
-    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (isInlineGlossaryLink(link)) {
+      event.preventDefault();
+      void openInline(link);
+      return;
+    }
+    if (!link.getAttribute('href').startsWith('#')) return;
     const target = anchorTarget(link.hash);
     if (!panelFor(target)) {
       if (link.hash === location.hash) openAnchor(location.hash);
@@ -156,7 +230,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Gedeelde kopieerknoppen voor tekst, code en afbeeldingen.
-(() => {
+const mountCopyControls = (() => {
   const icons = {
     copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
     success: '<path d="m5 12 4 4L19 6"/>',
@@ -202,6 +276,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function setExternalLinkTargets(scope) {
     for (const link of scope.querySelectorAll('a[href]')) {
+      if (isInlineGlossaryLink(link)) link.setAttribute('aria-haspopup', 'dialog');
       if (!['http:', 'https:'].includes(link.protocol) || link.origin === location.origin) continue;
       link.target = '_blank';
       link.relList.add('noopener', 'noreferrer');
@@ -233,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (controls.has(button)) continue;
       const label = button.textContent;
       button.replaceChildren();
-      prepare(button, button.closest('.copy-target').querySelector('textarea'), label,
+      prepare(button, button.closest('.copy-card').querySelector('.copy-content'), label,
         button.dataset.copy === 'gemini' ? 'gemini-hulpvraag.txt' : button.dataset.copy + '.md');
     }
     for (const source of main.querySelectorAll('pre, img.inhoudsbeeld:not(.begripkaart-beeld), img.b01-balletje')) {
@@ -241,7 +316,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const image = source instanceof HTMLImageElement;
       const markdown = source.classList.contains('markdown');
       const frame = document.createElement(image ? 'span' : 'div');
-      frame.className = 'copy-target ' + (image ? 'copy-image' : 'copy-code');
+      frame.className = 'copy-target ' + (image ? 'copy-image' : 'copy-card copy-code');
+      if (!image) source.classList.add('copy-content');
       if (source.classList.contains('b01-balletje')) frame.classList.add('copy-ball');
       source.before(frame);
       const toolbar = document.createElement('span');
@@ -394,4 +470,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }).observe(stage, {childList: true});
     }
   });
+  return scope => {
+    setExternalLinkTargets(scope);
+    mount(scope);
+  };
 })();

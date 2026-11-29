@@ -10,7 +10,7 @@
   <rect width="900" height="250" rx="16" fill="#eef3f0"/>
   <rect x="20" y="20" width="414" height="210" rx="12" fill="#fff" stroke="#a8b7af"/>
   <text x="42" y="68" class="kop">Scherm bij voorraad 0</text>
-  <text x="42" y="111" class="basis">B01 · Beschikbare voorraad: 0</text>
+  <text x="42" y="111" class="basis">B01. Beschikbare voorraad: 0</text>
   <rect x="42" y="143" width="144" height="48" rx="7" fill="#21533f"/>
   <text x="63" y="174" class="kopkolom">Uitlenen</text>
   <rect x="457" y="20" width="423" height="210" rx="12" fill="#fff" stroke="#a8b7af"/>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-labelledby="titel uitleg">
-  <title id="titel">Hertests · fictieve v2</title>
+  <title id="titel">Hertests (fictieve v2)</title>
   <desc id="uitleg">Na de verbetering geeft start 1 nog steeds Gelukt en voorraad 0. Bij start 0 volgt nu Niet beschikbaar en blijft de voorraad 0.</desc>
   <style>
     text { font-family: Arial, sans-serif; fill: #182d25 }
@@ -8,7 +8,7 @@
     .basis { font-size: 21px }
   </style>
   <rect width="920" height="300" rx="16" fill="#eef3f0"/>
-  <text x="24" y="47" class="kop">Hertests · fictieve v2</text>
+  <text x="24" y="47" class="kop">Hertests (fictieve v2)</text>
   <rect x="24" y="79" width="872" height="158" rx="8" fill="#fff" stroke="#a8b7af"/>
   <path d="M32 79H888Q896 79 896 87V120H24V87Q24 79 32 79Z" fill="#21533f"/>
   <text x="37.0" y="107" class="kopkolom">Zelfde beginstand</text>
