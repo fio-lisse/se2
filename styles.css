@@ -131,16 +131,15 @@ figure { margin: .75rem 0; text-align: center; }
 figcaption { margin-top: .3rem; }
 .meta, figcaption, .uitleg { color: var(--muted); font-size: 14px; }
 
+body:has(> footer.broncommit) { display: flex; flex-direction: column; min-block-size: 100dvh; }
+body:has(> footer.broncommit) > main { inline-size: 100%; }
 footer.broncommit {
-  max-width: var(--page-width);
-  margin-inline: auto;
-  padding: var(--space-2) var(--page-gutter) var(--space-3);
+  margin-block-start: auto;
+  padding: 0 var(--page-gutter) var(--space-2);
   color: var(--muted);
-  font-size: 14px;
-  overflow-wrap: anywhere;
+  font-size: .75rem;
+  text-align: end;
 }
-footer.broncommit details { margin-top: .4rem; }
-footer.broncommit summary { cursor: pointer; }
 
 .documenten {
   display: flex;
