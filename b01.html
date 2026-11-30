@@ -10,7 +10,7 @@
 <noscript><p>Zet JavaScript aan om de issues te openen.</p></noscript>
 <div class="table-wrap" role="region" aria-label="Issues per rol en fase" tabindex="0">
 <table class="ticketmatrix" id="ticketmatrix">
-<thead><tr><th scope="col">Rol</th><th class="matrix-phase accent-marketing" scope="col"><span class="matrix-phase-name">Ontwerpcheck</span><span class="matrix-date"><time datetime="2026-12-01">1 december</time></span></th><th class="matrix-phase accent-manager" scope="col"><span class="matrix-phase-name">Werkcheck</span><span class="matrix-date"><time datetime="2026-12-04">4 december</time></span></th><th class="matrix-phase accent-product" scope="col"><span class="matrix-phase-name">Definitief inleveren</span><span class="matrix-date"><time datetime="2026-12-09T16:00:00+01:00">9 december</time> om 16.00 uur</span></th><th class="matrix-phase accent-kwaliteit" scope="col"><span class="matrix-phase-name">Mondelingen</span><span class="matrix-date"><time datetime="2026-12-10">10</time> t/m <time datetime="2026-12-17">17 december</time></span></th></tr></thead>
+<thead><tr><th scope="col">Rol</th><th class="matrix-phase accent-marketing" scope="col" data-deadline-label="Ontwerpcheck"><span class="matrix-phase-name">Kies en ontwerp</span><span class="matrix-date"><time datetime="2026-12-01">1 december</time></span></th><th class="matrix-phase accent-manager" scope="col" data-deadline-label="Werkcheck"><span class="matrix-phase-name">Bouw en test</span><span class="matrix-date"><time datetime="2026-12-04">4 december</time></span></th><th class="matrix-phase accent-product" scope="col" data-deadline-label="Definitief inleveren"><span class="matrix-phase-name">Leg het werk vast</span><span class="matrix-date"><time datetime="2026-12-09T16:00:00+01:00">9 december</time> om 16.00 uur</span></th><th class="matrix-phase accent-kwaliteit" scope="col" data-deadline-label="Mondelingen"><span class="matrix-phase-name">Mondeling</span><span class="matrix-date"><time datetime="2026-12-10">10</time> t/m <time datetime="2026-12-17">17 december</time></span></th></tr></thead>
 <tbody>
 <tr><th scope="row"><span class="matrix-role" data-icon="circle"></span>Manager</th>
   <td class="matrix-phase accent-marketing" data-phase="D"><span id="b01-reactie-a"></span><div class="matrix-choice-wrap"><button type="button" class="choice matrix-choice" id="ticket-a" data-ticket="A" aria-controls="ticketbox" aria-expanded="false"><span class="matrix-letter">A</span> <span class="matrix-issue-title">Knelpunt</span><span class="matrix-status is-complete" role="img" aria-label="Vast afgevinkt"></span><span class="matrix-size" aria-label="Omvang 3"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></span></button></div></td>
@@ -706,7 +706,7 @@ function openTicket(button) {
   $('title').textContent = code + ') ' + item.dataset.title;
   const phase = matrix.tHead.rows[0].cells[button.closest('td').cellIndex];
   $('deadline').replaceChildren(...phase.querySelector('.matrix-date').cloneNode(true).childNodes);
-  $('deadline-label').textContent = phase.querySelector('.matrix-phase-name').textContent;
+  $('deadline-label').textContent = phase.dataset.deadlineLabel;
   $('mondeling-voorbereiding').hidden = main !== 'M';
   const proof = document.createElement(code === destination ? 'span' : 'a');
   proof.textContent = 'Hoofdissue ' + destination;
@@ -814,4 +814,4 @@ function openLinkedTicket() {
 }
 document.addEventListener('DOMContentLoaded', openLinkedTicket);
 window.addEventListener('hashchange', () => queueMicrotask(openLinkedTicket));
-</script><footer class="broncommit" data-broncommit="a7558222d445b46c515e12851c016c9c50907c82">v8</footer></body></html>
+</script><footer class="broncommit" data-broncommit="c03bb68452842202f323a01c8e2abb89b0f0b4d9">v8</footer></body></html>
