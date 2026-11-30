@@ -237,7 +237,7 @@ Product en Kwaliteit, kunnen jullie verder?</code></pre></div></article><article
 <p><strong>Product (B)</strong></p>
 <p><strong>Gebruiker en taak (gewone en lastige situatie):</strong> Een verhuurmedewerker leent B01 uit. Gewoon: voorraad 1. Lastig: voorraad 0.</p>
 <p><strong>Invoer per situatie (vraag of actie):</strong> Beide: B01 en de actie Uitlenen.</p>
-<p><strong>Verwerking per situatie (gegevens en beslisregel):</strong> Gewoon: lees 1 en sla 0 op. Lastig: lees 0, weiger en sla niets op. Terugbrengen maakt de stand weer 1.</p>
+<p><strong>Verwerking per situatie (gegevens en beslisregel):</strong> We bewaren één voorraadgetal bij B01 in het tabblad Voorraad. Gewoon: lees 1 en sla 0 op. Lastig: lees 0, weiger en sla niets op. Terugbrengen maakt de stand weer 1.</p>
 <p><strong>Uitvoer per situatie (melding en stand):</strong> Gewoon: Gelukt, voorraad 0. Lastig: Niet beschikbaar, voorraad blijft 0.</p>
 <p><strong>Keuze en waarom:</strong> Een getal is genoeg voor de klantwens. Een record per balletje kan ook tonen welk balletje weg is. Dat is alleen geschetst, niet gebouwd.</p>
 </div><pre class="b01-comment-source" id="b01-markdown-d-ontwerp-besluit" hidden><code>Dan kiezen we één voorraadgetal.
@@ -248,7 +248,7 @@ Product en Kwaliteit, kunnen jullie verder?</code></pre></div></article><article
 
 **Invoer per situatie (vraag of actie):** Beide: B01 en de actie Uitlenen.
 
-**Verwerking per situatie (gegevens en beslisregel):** Gewoon: lees 1 en sla 0 op. Lastig: lees 0, weiger en sla niets op. Terugbrengen maakt de stand weer 1.
+**Verwerking per situatie (gegevens en beslisregel):** We bewaren één voorraadgetal bij B01 in het tabblad Voorraad. Gewoon: lees 1 en sla 0 op. Lastig: lees 0, weiger en sla niets op. Terugbrengen maakt de stand weer 1.
 
 **Uitvoer per situatie (melding en stand):** Gewoon: Gelukt, voorraad 0. Lastig: Niet beschikbaar, voorraad blijft 0.
 
@@ -814,4 +814,4 @@ function openLinkedTicket() {
 }
 document.addEventListener('DOMContentLoaded', openLinkedTicket);
 window.addEventListener('hashchange', () => queueMicrotask(openLinkedTicket));
-</script><footer class="broncommit" data-broncommit="e667bbdae3c181455727aa546d15b2af706e85fa">v8</footer></body></html>
+</script><footer class="broncommit" data-broncommit="a7558222d445b46c515e12851c016c9c50907c82">v8</footer></body></html>
