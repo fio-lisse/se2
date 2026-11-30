@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 252" role="img" aria-labelledby="titel uitleg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 206" role="img" aria-labelledby="titel uitleg">
   <title id="titel">Eén gedeelde voorraad voor B01</title>
   <desc id="uitleg">De backend leest of wijzigt de rij met code B01. Beide schermen zien de gewijzigde stand na opnieuw opvragen.</desc>
   <defs>
@@ -6,9 +6,9 @@
       <path d="M0 0 L8 4 L0 8z" fill="#315a79"/>
     </marker>
   </defs>
-  <rect width="900" height="252" rx="12" fill="#fff"/>
-  <g font-family="Arial, sans-serif">
-    <text x="34" y="38" font-size="25" font-weight="700" fill="#173b5a" text-anchor="start">Eén gedeelde voorraad voor B01</text>
+  <rect width="900" height="206" rx="12" fill="#fff"/>
+  <g font-family="Arial, sans-serif" transform="translate(0 -46)">
+
     <rect x="34" y="92" width="245" height="85" rx="9" fill="#e8f2fb" stroke="#3478a8" stroke-width="2"/>
     <text x="50" y="121" font-size="20" font-weight="700" fill="#183247" text-anchor="start">Backend</text>
     <text x="50" y="148" font-size="17" font-weight="400" fill="#183247" text-anchor="start">Zoekt de rij met code B01.</text>

@@ -136,8 +136,9 @@ body:has(> footer.broncommit) > main { inline-size: 100%; }
 footer.broncommit {
   margin-block-start: auto;
   padding: 0 var(--page-gutter) var(--space-2);
-  color: var(--muted);
-  font-size: .75rem;
+  color: var(--fg);
+  font-size: .875rem;
+  font-weight: 600;
   text-align: end;
 }
 

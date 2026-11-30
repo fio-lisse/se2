@@ -69,7 +69,7 @@
 <p><strong>Wat is het?</strong> Een database bewaart gegevens zodat je ze later kunt opvragen of wijzigen.</p>
 <p><strong>Waarom hebben we het nodig?</strong> Het programma kan onthouden wat de huidige voorraad is.</p>
 <p><strong>Hoe werkt het bij <a href="b01.html">B01</a>?</strong> De database bewaart bijvoorbeeld de code B01 en de voorraad. Een Google Sheet kan hiervoor dienen.</p>
-<p><strong>Praktische hulp:</strong> <a href="b01/mvp3/werkboek.html#oefening-1-maak-de-gezamenlijke-voorraad">Bekijk hoe je de gezamenlijke voorraad in een Sheet zet</a>.</p>
+<p class="card example"><strong>Voorbeeld:</strong> <a href="b01.html#api-get">Bekijk in B01 hoe GET de gedeelde voorraad opvraagt</a>.</p>
 </div></dialog><dialog class="begrip-paneel" id="begrip-paneel-frontend" aria-labelledby="frontend"><header class="begrip-paneel-kop"><h2 id="frontend">Frontend</h2><a href="index.html" data-back-to-issues>Naar Issues</a><button type="button" data-close-glossary aria-label="Sluiten" autofocus>×</button></header><div class="begrip-paneel-inhoud">
 <p><strong>Wat ziet de gebruiker?</strong> De frontend is het scherm waarmee de gebruiker werkt. Bij B01 kiest die Uitlenen en ziet die de melding en de nieuwe voorraad. Bekijk <a href="b01.html#ticket-f">de eerste Product-versie bij issue F</a>.</p>
 <figure>
@@ -151,7 +151,7 @@
 <p><strong>Wat is het?</strong> Klantwaarde is het nut van een oplossing voor een klant.</p>
 <p><strong>Waarom hebben we het nodig?</strong> Een klant wil weten welk probleem kleiner wordt en wat de oplossing oplevert.</p>
 <p><strong>Hoe werkt het bij <a href="b01.html">B01</a>?</strong> Een extern verhuurbedrijf kan sneller zien of een balletje beschikbaar is. Actuele gegevens kunnen zoekwerk en reserveringsfouten verminderen. Betrouwbare updates helpen de software bruikbaar te houden. Dat kan een reden zijn om ervoor te betalen. Meer over verdienmodel en <a href="#abonnement">abonnement</a>.</p>
-<p><strong>Klantproef en aanname.</strong> Laat iemand de taak proberen zonder hulp. Kijk wat die doet. Bij B01 klikt een teamgenoot in de fictieve v1-proef toch op Uitlenen bij voorraad 0. Of een klant wil betalen, blijft een aanname: iets dat je nog niet zeker weet.</p>
+<p><strong>Gebruikersproef en aanname.</strong> Laat iemand de taak proberen zonder hulp. Een teamgenoot mag de mogelijke klant spelen. Bij B01 klikt die in de fictieve v1-proef toch op Uitlenen bij voorraad 0. Of een klant wil betalen, blijft een aanname: iets dat je nog niet zeker weet.</p>
 <p class="card help"><strong>Bron of praktische hulp:</strong> <a href="https://booqable.com/nl/inventory-management/">Booqable: voorraadbeheer</a> en <a href="https://rentman.io/nl/industrieen/software-voor-materiaalverhuur">Rentman: materiaalverhuur</a>.</p>
 </div></dialog><dialog class="begrip-paneel" id="begrip-paneel-goldratt" aria-labelledby="goldratt"><header class="begrip-paneel-kop"><h2 id="goldratt"><span id="knelpunt"></span>Knelpunt</h2><a href="index.html" data-back-to-issues>Naar Issues</a><button type="button" data-close-glossary aria-label="Sluiten" autofocus>×</button></header><div class="begrip-paneel-inhoud">
 <p><strong>Theorie van Goldratt.</strong> Een knelpunt is wat jullie team op dit moment het meest tegenhoudt. Pak dat eerst aan. Zo help je het werk dat daarop wacht verder.</p>
@@ -225,6 +225,49 @@
   &quot;actie&quot;: &quot;uitlenen&quot;
 }</code></pre>
 </div></div></div>
+<span id="mermaid-optioneel"></span><h3 id="mermaid">Mermaid (optioneel)</h3>
+<p>Mermaid maakt een schema van tekst. Klik op <strong>Kopieer Mermaid-code</strong>. Plak het hele blok in een GitHub-reactie en kies <strong>Preview</strong>. Gebruik voor de <a href="https://mermaid.live/">Mermaid Live Editor</a> alleen de regels tussen de backticks. Gebruik alleen fictieve gegevens. Een gewoon schema of tekst blijft voldoende.</p>
+<p><strong>Functie en beslisregel</strong></p>
+<p>Bij Product (B) laat dit schema zien wat de uitleenregel doet.</p>
+<figure>
+<img src="afbeeldingen/b01-regel-v2.svg" alt="De regel controleert de voorraad. Bij 1 schrijft die 0 en meldt Gelukt. Bij 0 schrijft die niets en meldt Niet beschikbaar." class="inhoudsbeeld">
+</figure>
+
+<pre class="mermaid"><code>```mermaid
+flowchart TD
+  A[&quot;Invoer: B01 uitlenen&quot;] --&gt; B{&quot;Voorraad 1?&quot;}
+  B -- Ja --&gt; C[&quot;Verwerking: schrijf 0&quot;]
+  B -- Nee --&gt; D[&quot;Verwerking: schrijf niets&quot;]
+  C --&gt; E[&quot;Uitvoer: Gelukt, voorraad 0&quot;]
+  D --&gt; F[&quot;Uitvoer: Niet beschikbaar, voorraad 0&quot;]
+```</code></pre>
+<p><strong>Veranderende toestand</strong></p>
+<p>Uitlenen en terugbrengen veranderen de voorraad. Opnieuw uitlenen bij voorraad 0 wordt geweigerd.</p>
+<figure>
+<img src="afbeeldingen/kennisbank/veranderende-toestand.svg" alt="Uitlenen brengt de voorraad van 1 naar 0. Terugbrengen maakt die weer 1. Een geweigerde uitlening houdt de voorraad op 0." class="inhoudsbeeld">
+</figure>
+
+<pre class="mermaid"><code>```mermaid
+stateDiagram-v2
+  state &quot;Voorraad 1&quot; as Vrij
+  state &quot;Voorraad 0&quot; as Uitgeleend
+  Vrij --&gt; Uitgeleend: Uitlenen
+  Uitgeleend --&gt; Vrij: Terugbrengen
+  Uitgeleend --&gt; Uitgeleend: Uitlenen geweigerd
+```</code></pre>
+<p><strong>Testen en hertesten</strong></p>
+<p>Kwaliteit (H) vindt in het fictieve voorbeeld een fout. Product (I) verbetert de regel. Kwaliteit (K) herhaalt beide tests.</p>
+<figure>
+<img src="afbeeldingen/testcyclus.svg" alt="H test de eerste versie, I verbetert de uitleenregel en K herhaalt beide tests. Na een nieuwe wijziging begint de cyclus opnieuw." class="inhoudsbeeld">
+</figure>
+
+<pre class="mermaid"><code>```mermaid
+flowchart LR
+  H[&quot;H: test voorraad 1 en 0&quot;] --&gt; I[&quot;I: weiger uitlenen bij 0&quot;]
+  I --&gt; K[&quot;K: herhaal beide tests&quot;]
+  K -- Nieuwe wijziging --&gt; H
+```</code></pre>
+<p><a href="https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams">Hulp bij Mermaid in GitHub</a> (Engels).</p>
 </div></dialog><dialog class="begrip-paneel" id="begrip-paneel-post" aria-labelledby="post"><header class="begrip-paneel-kop"><h2 id="post">POST</h2><a href="index.html" data-back-to-issues>Naar Issues</a><button type="button" data-close-glossary aria-label="Sluiten" autofocus>×</button></header><div class="begrip-paneel-inhoud">
 <figure>
 <img src="afbeeldingen/kennisbank/post.svg" alt="POST stuurt de opdracht uitlenen. Bij 1 wordt de voorraad 0. Bij 0 wordt uitlenen geweigerd en blijft de voorraad 0." class="inhoudsbeeld">
@@ -337,4 +380,4 @@
 <img src="afbeeldingen/uitleenballetje.svg" alt="Blauw-geel uitleenballetje B01" class="b01-balletje">
 
 <p>Pas de begrippen uit het <a href="b01.html">uitgewerkte voorbeeld</a> toe op jullie project.</p>
-</details></div></main><footer class="broncommit" data-broncommit="c03bb68452842202f323a01c8e2abb89b0f0b4d9">v8</footer></body></html>
+</details></div></main><footer class="broncommit" data-broncommit="ba73c5e5f346b9c55507d0725164fd8ce0316ea8">v9</footer></body></html>

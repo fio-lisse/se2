@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 300" role="img" aria-labelledby="titel uitleg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 245" role="img" aria-labelledby="titel uitleg">
   <title id="titel">Hertests (fictieve v2)</title>
   <desc id="uitleg">Na de verbetering geeft start 1 nog steeds Gelukt en voorraad 0. Bij start 0 volgt nu Niet beschikbaar en blijft de voorraad 0.</desc>
   <style>
@@ -7,14 +7,15 @@
     .kopkolom { font-weight: 700; font-size: 21px; fill: #fff }
     .basis { font-size: 21px }
   </style>
-  <rect width="920" height="300" rx="16" fill="#eef3f0"/>
-  <text x="24" y="47" class="kop">Hertests (fictieve v2)</text>
+  <rect width="920" height="245" rx="16" fill="#f1ebfb"/>
+  <g transform="translate(0 -55)">
+
   <rect x="24" y="79" width="872" height="158" rx="8" fill="#fff" stroke="#a8b7af"/>
-  <path d="M32 79H888Q896 79 896 87V120H24V87Q24 79 32 79Z" fill="#21533f"/>
+  <path d="M32 79H888Q896 79 896 87V120H24V87Q24 79 32 79Z" fill="#7450b0"/>
   <text x="37.0" y="107" class="kopkolom">Zelfde beginstand</text>
-  <text x="255.0" y="107" class="kopkolom">Eerste uitkomst</text>
+  <text x="255.0" y="107" class="kopkolom">Fictieve v1</text>
   <path d="M242.0 120V237" stroke="#cbd7ce"/>
-  <text x="473.0" y="107" class="kopkolom">Hertest v2</text>
+  <text x="473.0" y="107" class="kopkolom">Fictieve v2</text>
   <path d="M460.0 120V237" stroke="#cbd7ce"/>
   <text x="691.0" y="107" class="kopkolom">Oordeel</text>
   <path d="M678.0 120V237" stroke="#cbd7ce"/>
@@ -28,4 +29,5 @@
   <text x="473.0" y="210" class="basis">Niet beschikbaar, 0</text>
   <text x="691.0" y="210" class="basis">Goed</text>
   <text x="24" y="276" class="basis">De gewone situatie werkt nog. De fout uit v1 treedt niet meer op.</text>
+  </g>
 </svg>

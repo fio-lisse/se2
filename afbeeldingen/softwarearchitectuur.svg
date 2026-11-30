@@ -6,19 +6,22 @@
   <g fill="#163850" font-family="Arial, sans-serif" text-anchor="middle">
     <rect x="26" y="36" width="185" height="74" rx="8" fill="#e4f1ff" stroke="#315a79" stroke-width="2"/>
     <text x="118.5" y="64" font-size="21" font-weight="bold">Frontend</text>
-    <text x="118.5" y="89" font-size="17">Toont scherm</text>
-    <path d="M216 73 L259 73" fill="none" stroke="#315a79" stroke-width="2" marker-end="url(#pijl)"/>
+    <text x="118.5" y="89" font-size="17">B01-scherm</text>
+    <path d="M216 61 L259 61" fill="none" stroke="#315a79" stroke-width="2" marker-end="url(#pijl)"/>
+    <path d="M259 88 L216 88" fill="none" stroke="#315a79" stroke-width="2" marker-end="url(#pijl)"/>
     <rect x="266" y="36" width="185" height="74" rx="8" fill="#e4f1ff" stroke="#315a79" stroke-width="2"/>
     <text x="358.5" y="64" font-size="21" font-weight="bold">API</text>
     <text x="358.5" y="89" font-size="17">Vraag en antwoord</text>
-    <path d="M456 73 L499 73" fill="none" stroke="#315a79" stroke-width="2" marker-end="url(#pijl)"/>
+    <path d="M456 61 L499 61" fill="none" stroke="#315a79" stroke-width="2" marker-end="url(#pijl)"/>
+    <path d="M499 88 L456 88" fill="none" stroke="#315a79" stroke-width="2" marker-end="url(#pijl)"/>
     <rect x="506" y="36" width="185" height="74" rx="8" fill="#e4f1ff" stroke="#315a79" stroke-width="2"/>
     <text x="598.5" y="64" font-size="21" font-weight="bold">Backend</text>
-    <text x="598.5" y="89" font-size="17">Voert regel uit</text>
-    <path d="M696 73 L739 73" fill="none" stroke="#315a79" stroke-width="2" marker-end="url(#pijl)"/>
+    <text x="598.5" y="89" font-size="17">Voorraadregel</text>
+    <path d="M696 61 L739 61" fill="none" stroke="#315a79" stroke-width="2" marker-end="url(#pijl)"/>
+    <path d="M739 88 L696 88" fill="none" stroke="#315a79" stroke-width="2" marker-end="url(#pijl)"/>
     <rect x="746" y="36" width="185" height="74" rx="8" fill="#e6f4ed" stroke="#315a79" stroke-width="2"/>
     <text x="838.5" y="64" font-size="21" font-weight="bold">Database</text>
-    <text x="838.5" y="89" font-size="17">Bewaart gegevens</text>
+    <text x="838.5" y="89" font-size="17">Voorraad 1 of 0</text>
 
   </g>
 </svg>

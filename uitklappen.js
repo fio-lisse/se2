@@ -315,6 +315,7 @@ const mountCopyControls = (() => {
       if (source.parentElement.classList.contains('copy-target')) continue;
       const image = source instanceof HTMLImageElement;
       const markdown = source.classList.contains('markdown');
+      const mermaid = source.classList.contains('mermaid');
       const frame = document.createElement(image ? 'span' : 'div');
       frame.className = 'copy-target ' + (image ? 'copy-image' : 'copy-card copy-code');
       if (!image) source.classList.add('copy-content');
@@ -327,8 +328,9 @@ const mountCopyControls = (() => {
       button.className = 'button-secondary';
       toolbar.append(button);
       frame.append(toolbar, source);
-      const label = image ? 'Kopieer' : markdown ? 'Kopieer Markdown' : 'Kopieer code';
-      prepare(button, source, label, markdown ? 'voorbeeld.md' : 'code.txt', image);
+      const label = image ? 'Kopieer' : mermaid ? 'Kopieer Mermaid-code' : markdown ? 'Kopieer Markdown' : 'Kopieer code';
+      const filename = mermaid ? 'voorbeeld-mermaid.md' : markdown ? 'voorbeeld.md' : 'code.txt';
+      prepare(button, source, label, filename, image);
     }
   }
 

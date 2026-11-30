@@ -1,5 +1,5 @@
 {
-  "current": "v8",
+  "current": "v9",
   "firstStudentVersion": "v1",
   "history": [
     {
@@ -55,6 +55,12 @@
       "date": "2026-11-29",
       "commit": "a0927994cf9be66e36d13136881a73a0649acb7a",
       "change": "Zestien ingevulde rolbijdragen in B01 met Markdown en Preview. De 53 invulveldlabels zijn gecontroleerd en staan gelijk in Issues en B01."
+    },
+    {
+      "version": "v9",
+      "date": "2026-12-01",
+      "commit": "130480f0c43cd086876619e79ae34199927c537e",
+      "change": "Afgestemde rolbijdragen met 53 invulvelden. Functieontwerp en Testplan hebben elk een eigen taak. G heet Gebruikersproef. Leslinks leiden naar B01 en de Kennisbank. Verfijnde SVG’s, drie kopieerbare Mermaid-voorbeelden en een beter leesbaar versienummer."
     }
   ]
 }
