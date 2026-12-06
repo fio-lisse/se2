@@ -35,6 +35,27 @@ async function checkSiteRelease() {
 document.addEventListener('DOMContentLoaded', checkSiteRelease);
 window.addEventListener('pageshow', event => { if (event.persisted) void checkSiteRelease(); });
 
+document.addEventListener('DOMContentLoaded', () => {
+  const timer = document.getElementById('inleverafteller');
+  if (!timer) return;
+  const deadline = Date.parse(document.getElementById('inleverdeadline').dateTime);
+  const minute = 60_000;
+
+  function update() {
+    const remaining = deadline - Date.now();
+    const minutes = Math.ceil(remaining / minute);
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    timer.textContent = remaining <= 0 ? 'Deadline verstreken'
+      : hours >= 24 || !rest ? `Nog ${hours} uur`
+      : hours ? `Nog ${hours} uur en ${rest} min` : `Nog ${minutes} min`;
+    if (remaining > 0) setTimeout(update, remaining % minute || minute);
+  }
+
+  update();
+  timer.hidden = false;
+});
+
 (() => {
   const key = 'se2-thema';
   const root = document.documentElement;

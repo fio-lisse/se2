@@ -161,6 +161,19 @@ footer.broncommit {
 }
 .documenten .werkplek svg { inline-size: 1.15em; block-size: 1.15em; }
 .documenten [aria-current=page] { background: var(--highlight); font-weight: 700; }
+.documenten .inleverlink { font-weight: 700; }
+@media (max-width: 860px) {
+  .documenten { column-gap: 4px; }
+  .documenten a { padding-inline: var(--space-1); }
+}
+
+.inleverinformatie { margin-block: var(--space-3); }
+.inleverinformatie h2 { inline-size: fit-content; }
+.inleverinformatie [role=timer] {
+  margin-inline-start: var(--space-1);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
 
 .themes { border: 0; min-inline-size: 0; padding: 0; margin: 0; }
 .themes legend { padding: 0; margin-bottom: var(--space-2); color: var(--muted); }
@@ -407,33 +420,6 @@ th { background: var(--tile); }
 }
 
 /* Issues: vier rollen bij vier afnamemomenten. */
-.inleverstrook, .inleveracties {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-1) var(--space-2);
-}
-.inleverstrook {
-  justify-content: space-between;
-  margin-block-end: var(--space-2);
-  padding: .65rem var(--space-2);
-  border-inline-start: 3px solid var(--product);
-  border-radius: var(--radius);
-  background: var(--tile);
-}
-.inleverstrook > :first-child { flex: 1 1 19rem; }
-.inleverstrook h2 { margin: 0 0 .15rem; font-size: 1.125rem; font-weight: 700; }
-.inleverstrook p { margin: 0; font-size: .9375rem; }
-.inleverstrook time { font-weight: 700; }
-.inleverafspraak { display: inline-block; }
-.inleverstrook [role=timer] {
-  color: var(--ink);
-  font-size: .875rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-}
-.inleverstrook .button { min-block-size: 42px; }
-
 .matrix-toolbar {
   display: flex;
   flex-wrap: wrap;
