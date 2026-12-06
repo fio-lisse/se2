@@ -93,7 +93,8 @@ function openAnchor(hash) {
 }
 
 function isInlineGlossaryLink(link) {
-  return link.hash && link.origin === location.origin && /^https?:$/.test(link.protocol) &&
+  return !link.hasAttribute('data-glossary-page') &&
+    link.hash && link.origin === location.origin && /^https?:$/.test(link.protocol) &&
     link.pathname !== location.pathname && link.pathname.endsWith('/kennisbank.html');
 }
 
@@ -156,7 +157,6 @@ const glossary = (() => {
       const source = new DOMParser().parseFromString(await response.text(), 'text/html');
       if (commit && source.querySelector('footer[data-broncommit]')?.dataset.broncommit !== commit) {
         void checkSiteRelease();
-        throw new Error('Kennisbank heeft een andere broncommit');
       }
       return {address, source};
     }).catch(error => {
@@ -208,8 +208,14 @@ const glossary = (() => {
       failure = document.createElement('span');
       failure.setAttribute('role', 'status');
       failure.className = 'begrip-fout';
-      failure.textContent = 'Begrip kon niet worden geopend. Probeer opnieuw.';
-      link.after(failure);
+      const direct = document.createElement('a');
+      direct.href = url.href;
+      direct.setAttribute('data-glossary-page', '');
+      direct.textContent = 'Open het begrip in de Kennisbank';
+      failure.append('Het uitlegvenster kon niet worden geladen. ', direct);
+      const line = link.closest('.value, p');
+      if (line) line.after(failure);
+      else link.parentElement.append(failure);
     }
   }
 
