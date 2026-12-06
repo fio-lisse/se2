@@ -1,6 +1,39 @@
 // Dit gebeurt in de head, vóór de browser de gedeelde stylesheet toepast.
 document.documentElement.classList.add('js');
 const issueProgressKey = 'se2-issues-progress';
+const siteReleaseUrl = document.currentScript?.src && new URL('site-versie.json', document.currentScript.src);
+
+async function checkSiteRelease() {
+  const footer = document.querySelector('footer[data-broncommit]');
+  if (!footer || !siteReleaseUrl || !/^https?:$/.test(location.protocol)) return;
+  let release;
+  try {
+    const response = await fetch(siteReleaseUrl, {cache: 'no-store'});
+    if (!response.ok) return;
+    release = await response.json();
+  } catch { return; }
+  document.getElementById('versie-melding')?.remove();
+  if (!/^[0-9a-f]{40}$/.test(release?.sha) ||
+      (release.sha === footer.dataset.broncommit && release.version === footer.textContent)) return;
+  const notice = document.createElement('p');
+  notice.id = 'versie-melding';
+  notice.className = 'meta';
+  notice.setAttribute('role', 'status');
+  const link = document.createElement('a');
+  const destination = new URL(location.href);
+  destination.searchParams.set('v', release.sha);
+  link.href = destination.href;
+  link.textContent = 'Opnieuw laden';
+  link.addEventListener('click', () => {
+    const ticket = document.querySelector('.matrix-choice[aria-expanded="true"]');
+    if (ticket) link.hash = ticket.id;
+  });
+  notice.append('Er staat een andere versie klaar. ', link);
+  document.querySelector('nav.documenten')?.after(notice);
+}
+
+document.addEventListener('DOMContentLoaded', checkSiteRelease);
+window.addEventListener('pageshow', event => { if (event.persisted) void checkSiteRelease(); });
 
 (() => {
   const key = 'se2-thema';
@@ -116,9 +149,16 @@ const glossary = (() => {
 
   function loadCatalog(url) {
     const address = new URL(url.pathname, url.origin);
-    catalog ??= fetch(address).then(async response => {
+    const commit = document.querySelector('footer[data-broncommit]')?.dataset.broncommit;
+    if (commit) address.searchParams.set('v', commit);
+    catalog ??= fetch(address, {cache: 'no-cache'}).then(async response => {
       if (!response.ok) throw new Error('Kennisbank niet bereikbaar');
-      return {address, source: new DOMParser().parseFromString(await response.text(), 'text/html')};
+      const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+      if (commit && source.querySelector('footer[data-broncommit]')?.dataset.broncommit !== commit) {
+        void checkSiteRelease();
+        throw new Error('Kennisbank heeft een andere broncommit');
+      }
+      return {address, source};
     }).catch(error => {
       catalog = null;
       throw error;
@@ -246,7 +286,8 @@ const mountCopyControls = (() => {
   function prepare(button, source, label, filename, image = false) {
     if (controls.has(button)) return;
     button.classList.add('copy-button');
-    const labels = {copy: label, success: 'Gekopieerd', download: 'Download'};
+    const labels = {copy: label, success: 'Gekopieerd',
+      download: source.classList.contains('mermaid') ? 'Download Mermaid-code' : 'Download'};
     for (const [state, text] of Object.entries(labels)) {
       const face = document.createElement('span');
       face.className = 'copy-face';

@@ -834,6 +834,3 @@ html:has(.begrip-paneel[open]) { overflow: hidden; }
 
 .bewijs-matrix { margin-bottom: var(--space-3); }
 .bewijs-matrix table { min-width: 640px; }
-
-
-.matrix-status-toggle[aria-disabled=true] { cursor: not-allowed; }

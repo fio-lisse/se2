@@ -1,5 +1,5 @@
 {
-  "current": "v9",
+  "current": "v10",
   "firstStudentVersion": "v1",
   "history": [
     {
@@ -48,7 +48,7 @@
       "version": "v7",
       "date": "2026-11-29",
       "commit": "944784c52071e9a81baf490e8deb4b90f44cbedb",
-      "change": "Kortere tickets, B01-gesprekken en rubricteksten. Kernbegrippen openen boven het huidige ticket. Issue, Repository, README en Commit hebben eigen Kennisbankkaarten. Ontwerpcheck, Werkcheck en beide formulieren staan bijeen in de rubric. Bestaand leerlingwerk blijft geldig."
+      "change": "Kortere issues, B01-gesprekken en rubricteksten. Kernbegrippen openen boven het huidige issue. Issue, Repository, README en Commit hebben eigen Kennisbankkaarten. Ontwerpcheck, Werkcheck en beide formulieren staan bijeen in de rubric. Bestaand leerlingwerk blijft geldig."
     },
     {
       "version": "v8",
@@ -61,6 +61,12 @@
       "date": "2026-12-01",
       "commit": "130480f0c43cd086876619e79ae34199927c537e",
       "change": "Afgestemde rolbijdragen met 53 invulvelden. Functieontwerp en Testplan hebben elk een eigen taak. G heet Gebruikersproef. Leslinks leiden naar B01 en de Kennisbank. Verfijnde SVG’s, drie kopieerbare Mermaid-voorbeelden en een beter leesbaar versienummer."
+    },
+    {
+      "version": "v10",
+      "date": "2026-12-06",
+      "commit": "33f104a68e226697c5f2ff02d7306ab981a43be3",
+      "change": "41 compacte invulvelden met herkenbare labels. Hulp bij commitlinks en de Backendproef staat bij de betreffende issues. De matrix ondersteunt de afronding en behoudt bestaande vinkjes. Eerder leerlingwerk blijft geldig."
     }
   ]
 }
