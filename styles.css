@@ -161,14 +161,33 @@ footer.broncommit {
 }
 .documenten .werkplek svg { inline-size: 1.15em; block-size: 1.15em; }
 .documenten [aria-current=page] { background: var(--highlight); font-weight: 700; }
-.documenten .inleverlink { font-weight: 700; }
+.documenten .inleverlink {
+  border: 1px solid var(--line);
+  font-weight: 700;
+  text-decoration: none;
+}
+.documenten .inleverlink:hover { background: var(--tile); }
 @media (max-width: 860px) {
   .documenten { column-gap: 4px; }
   .documenten a { padding-inline: var(--space-1); }
 }
 
-.inleverinformatie { margin-block: var(--space-3); }
+.inleverinformatie {
+  margin-block: var(--space-3);
+  padding-block-start: var(--space-2);
+  border-block-start: 1px solid var(--line);
+}
 .inleverinformatie h2 { inline-size: fit-content; }
+.inlevergegevens {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.inlevergegevens > div { flex: 1 1 24rem; }
+.inlevergegevens p { margin: 0 0 3px; }
+.inleverinformatie .meta { margin: var(--space-2) 0 0; }
 .inleverinformatie [role=timer] {
   margin-inline-start: var(--space-1);
   color: var(--muted);
